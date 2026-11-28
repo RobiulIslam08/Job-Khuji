@@ -1,0 +1,16 @@
+{
+  "name": "চাকরি খুঁজি — সরকারি চাকরি ও প্রস্তুতি",
+  "short_name": "চাকরি খুঁজি",
+  "description": "১০–২০ গ্রেডের সরকারি চাকরির সার্কুলার স্বয়ংক্রিয়ভাবে, সঙ্গে সম্পূর্ণ চাকরি-প্রস্তুতি",
+  "lang": "bn",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#00704a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

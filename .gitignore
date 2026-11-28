@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Runtime cache — the server rebuilds these from the Teletalk API automatically
+data/*.json
+
+# Local editor / tool settings
+.claude/
+.vscode/
+.idea/
+
+# OS / logs / env
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
