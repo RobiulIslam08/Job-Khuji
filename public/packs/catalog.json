@@ -22,14 +22,14 @@
       "planned": []
     },
     "english": {
-      "files": ["general/english/lessons.js", "general/english/lessons2.js", "general/english/qbank.js", "general/english/tricks.js"],
-      "imp": { "en-pos": 2, "en-tense": 3, "en-agree": 3, "en-voice": 3, "en-prep": 3, "en-vocab": 3, "en-article": 2, "en-transform": 2, "en-verbals": 2, "en-confusing": 2 },
-      "topicMap": { "Synonyms": "en-vocab", "Antonyms": "en-vocab", "Idioms & Phrases": "en-vocab", "Correct Spelling": "en-vocab", "One-word Substitution": "en-confusing", "Prepositions": "en-prep", "Verb Forms": "en-tense", "Right Form of Verbs": "en-tense", "Number & Gender": "en-pos", "Word Formation": "en-pos", "Articles": "en-article" },
-      "planned": [
-        ["Noun ও Pronoun", 2], ["Adjective ও Degree of Comparison", 2], ["Adverb", 1], ["Conjunction", 2], ["Clause ও Phrase", 2],
-        ["Conditionals ও Causative Verbs", 3], ["Right Form of Verbs: সব নিয়ম", 3], ["Question Tag ও Wish", 2], ["Idioms, Phrases ও Group Verbs", 3],
-        ["Analogy", 2], ["Comprehension", 2], ["Paragraph ও Composition", 2], ["English Literature: বিখ্যাত লেখক ও রচনা", 1]
-      ]
+      "files": ["general/english/lessons.js", "general/english/lessons2.js", "general/english/lessons3.js", "general/english/lessons4.js", "general/english/qbank.js", "general/english/qbank2.js", "general/english/tricks.js"],
+      "imp": { "en-pos": 2, "en-tense": 3, "en-agree": 3, "en-voice": 3, "en-prep": 3, "en-vocab": 3, "en-article": 2, "en-transform": 2, "en-verbals": 2, "en-confusing": 2,
+        "en-noun-pronoun": 2, "en-adj-degree": 2, "en-adverb": 1, "en-conjunction": 2, "en-clause-phrase": 2, "en-conditional": 3, "en-right-form": 3, "en-tag-wish": 2,
+        "en-idiom-group": 3, "en-analogy": 2, "en-comprehension": 2, "en-composition": 2, "en-literature": 1 },
+      "topicMap": { "Synonyms": "en-vocab", "Antonyms": "en-vocab", "Idioms & Phrases": "en-idiom-group", "Correct Spelling": "en-vocab", "One-word Substitution": "en-confusing", "Prepositions": "en-prep", "Verb Forms": "en-tense", "Right Form of Verbs": "en-right-form", "Number & Gender": "en-noun-pronoun", "Word Formation": "en-pos", "Articles": "en-article",
+        "Voice Change": "en-voice", "Narration": "en-voice", "Question Tag": "en-tag-wish", "Degree of Comparison": "en-adj-degree", "Adverb": "en-adverb", "Subject-Verb Agreement": "en-agree", "Conditionals & Wish": "en-conditional", "Causative Verbs": "en-conditional",
+        "Conjunction": "en-conjunction", "Clause & Phrase": "en-clause-phrase", "Pronoun": "en-noun-pronoun", "Sentence Correction": "en-article", "Group Verbs": "en-idiom-group", "Analogy": "en-analogy", "Linking Words": "en-composition", "English Literature": "en-literature" },
+      "planned": []
     },
     "math": {
       "files": ["general/math/lessons.js", "general/math/lessons2.js", "general/math/qbank.js", "general/math/tricks.js"],

@@ -106,5 +106,50 @@ TRICKS.subjects.english = [
       ['Bite the bullet', 'কষ্টকর কিছু মেনে নেওয়া', 'ব্যথা সইতে দাঁতে বুলেট চেপে ধরা']
     ]),
     q: ['“Once in a blue moon” অর্থ কী?', 'কালেভদ্রে, খুব কম']
+  },
+  {
+    id: 'tag', t: 'Question Tag: উল্টো + একই সাহায্যকারী + সর্বনাম',
+    b: H.mn('<b>He is → isn’t he? · She sings → doesn’t she? · I am → aren’t I? · Let’s → shall we?</b>') +
+      '<ul><li>auxiliary না থাকলে do/does/did</li><li>never, hardly, seldom, few, little, nobody থাকলে tag positive</li><li>everybody/nobody → they; everything/nothing → it</li></ul>',
+    q: ['“Nobody came, ___?” — সঠিক tag?', 'did they']
+  },
+  {
+    id: 'conditional', t: 'Conditional: যত অবাস্তব, তত এক ধাপ অতীত',
+    b: H.tbl(['ধরন', 'If-অংশ', 'মূল অংশ'], [['1st (সম্ভব)', 'present', 'will + V1'], ['2nd (অবাস্তব বর্তমান)', 'past / were', 'would + V1'], ['3rd (অবাস্তব অতীত)', 'had + V3', 'would have + V3']]) +
+      H.tip('Had I known = If I had known; Were I = If I were; Should you = If you should।'),
+    q: ['“Had he come, I ___ happy.” — শূন্যস্থানে?', 'would have been']
+  },
+  {
+    id: 'correlative', t: 'জোড়া Conjunction এক নিঃশ্বাসে',
+    b: H.mn('<b>No sooner — than · Hardly/Scarcely — when · Though — yet · Lest — should · Both — and · Not only — but also</b>') +
+      H.warn('unless ও until নিজেরাই negative: Unless you do not work ✗।'),
+    q: ['“Walk fast lest you ___ miss the bus.”', 'should']
+  },
+  {
+    id: 'to-ing', t: 'to-এর পরে -ing: পাঁচটি গঠন',
+    b: '<ul><li>look forward to + ing</li><li>with a view to + ing</li><li>be used to / get used to + ing</li><li>object to + ing</li><li>devote … to + ing</li></ul>' +
+      H.tip('used to + V1 (অতীত অভ্যাস) কিন্তু be used to + ing (অভ্যস্ত)।'),
+    q: ['“I look forward to ___ (hear) from you.”', 'hearing']
+  },
+  {
+    id: 'degree-ior', t: 'Degree: -ior শব্দে than নয়, to',
+    b: H.mn('<b>senior, junior, superior, inferior, prior, preferable, prefer → to</b>') +
+      '<ul><li>দুজনের তুলনা: the taller of the two</li><li>than any other + singular noun</li><li>one of the + superlative + plural noun</li></ul>',
+    q: ['“He is junior ___ me.”', 'to']
+  },
+  {
+    id: 'clause-q', t: 'Clause চেনার তিন প্রশ্ন',
+    b: H.tbl(['প্রশ্ন', 'Clause'], [['কী? (subject বা object)', 'Noun clause'], ['কোনটি? কেমন? (noun-কে বিশেষিত করে)', 'Adjective clause'], ['কখন? কোথায়? কেন? কীভাবে?', 'Adverbial clause']]),
+    q: ['“I know where he lives.” — কোন clause?', 'Noun clause (know-এর object)']
+  },
+  {
+    id: 'analogy-bridge', t: 'Analogy: সেতু-বাক্য বানান',
+    b: H.ex('Cat : Kitten :: Dog : ? → “বিড়ালের বাচ্চা kitten” → “কুকুরের বাচ্চা ___” → <b>Puppy</b>', 'তিন ধাপ'),
+    q: ['Bee : Hive :: Horse : ?', 'Stable']
+  },
+  {
+    id: 'lit-fathers', t: 'চার “Father”: চেক-বেক-ড্রাই-ফিল',
+    b: H.tbl(['উপাধি', 'লেখক'], [['Father of English Poetry', 'Chaucer'], ['Father of English Essay', 'Bacon'], ['Father of English Criticism', 'Dryden'], ['Father of English Novel', 'Fielding']]),
+    q: ['Father of English Essay কে?', 'Francis Bacon']
   }
 ];

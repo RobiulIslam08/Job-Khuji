@@ -510,10 +510,13 @@ stand|stood|stood
 understand|understood|understood
 `).forEach(function (r) {
     var v = r[0].split(' ')[0];
-    var w2 = [v + 'ed', r[2], v + 'en', r[1] + 'ed', v + 'd'].filter(function (x) { return x !== r[1]; });
-    T.q('Past form (V2) of “' + v + '” —', r[1], T.shuffle(w2).slice(0, 3), 'Verb Forms', v + ' – ' + r[1] + ' – ' + r[2]);
-    var w3 = [r[1] !== r[2] ? r[1] : v + 'en', v + 'ed', v + 'en', r[1] + 'en', v + 'ing'].filter(function (x) { return x !== r[2]; });
-    T.q('Past participle (V3) of “' + v + '” —', r[2], T.shuffle(w3).slice(0, 3), 'Verb Forms', v + ' – ' + r[1] + ' – ' + r[2]);
+    /* প্রচলিত বিকল্প রূপ (waked, showed, hid, bit, forgot, woke) কখনো ভুল বিকল্প হবে না */
+    var okAlt = { wake: ['waked', 'woke'], show: ['showed'], hide: ['hid'], bite: ['bit'], forget: ['forgot'] }[v] || [];
+    var clean = function (arr, ans) { return arr.filter(function (x, i) { return x && x !== ans && x !== v && arr.indexOf(x) === i && okAlt.indexOf(x) === -1; }); };
+    var w2 = clean([v + 'ed', r[2], v + 'en', r[1] + 'ed', v + 'd', v.replace(/e$/, '') + 'ed', r[2] + 'ed', v + 't', v + 'ing'], r[1]);
+    T.q('Past form (V2) of “' + v + '” —', r[1], T.shuffle(w2.slice(0, 5)).slice(0, 3), 'Verb Forms', v + ' – ' + r[1] + ' – ' + r[2]);
+    var w3 = clean([r[1], v + 'ed', v + 'en', r[1] + 'en', v + 'ing', r[1] + 'ed', v.replace(/e$/, '') + 'ed', v + 't'], r[2]);
+    T.q('Past participle (V3) of “' + v + '” —', r[2], T.shuffle(w3.slice(0, 5)).slice(0, 3), 'Verb Forms', v + ' – ' + r[1] + ' – ' + r[2]);
   });
 
   /* ---------- Number: plural ---------- */
@@ -554,8 +557,11 @@ commander-in-chief|commanders-in-chief
 mother-in-law|mothers-in-law
 man-of-war|men-of-war
 `).forEach(function (r) {
-    var w = [r[0] + 's', r[0] + 'es', r[1] + 's', r[0].replace(/-/g, '') + 's', r[0] + 'en'].filter(function (x) { return x !== r[1]; });
-    T.q('The plural form of “' + r[0] + '” is —', r[1], T.shuffle(w).slice(0, 3), 'Number & Gender');
+    /* ইংরেজিতে স্বীকৃত বিকল্প বহুবচন (cactuses, indexes, mediums ইত্যাদি) ভুল বিকল্প হবে না */
+    var okAlt = { cactus: ['cactuses'], fungus: ['funguses'], index: ['indexes'], appendix: ['appendixes'], radius: ['radiuses'], medium: ['mediums'], datum: ['datums'], criterion: ['criterions'], phenomenon: ['phenomenons'], mouse: ['mouses'] }[r[0]] || [];
+    var cand = [r[0] + 's', r[0] + 'es', r[1] + 's', r[0].replace(/-/g, '') + 's', r[0] + 'en', r[1] + 'es'];
+    var w = cand.filter(function (x, i) { return x !== r[1] && cand.indexOf(x) === i && okAlt.indexOf(x) === -1; });
+    T.q('The plural form of “' + r[0] + '” is —', r[1], T.shuffle(w).slice(0, 3), 'Number & Gender', r[0] + ' → ' + r[1]);
   });
 
   /* ---------- Gender ---------- */
