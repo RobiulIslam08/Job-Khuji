@@ -65,14 +65,10 @@
       "planned": []
     },
     "science": {
-      "files": ["general/science/lessons.js", "general/science/lessons2.js", "general/science/qbank.js", "general/science/tricks.js"],
-      "imp": { "sc-body": 3, "sc-physics": 2, "sc-everyday": 3, "sc-life": 2 },
-      "topicMap": { "মৌল ও প্রতীক": "sc-physics", "যৌগ ও সংকেত": "sc-physics", "অ্যাসিড ও ক্ষার": "sc-physics", "সৌরজগৎ": "sc-physics", "ধাতু: সংকর ও আকরিক": "sc-physics", "রসায়নের হিসাব": "sc-physics", "যন্ত্রপাতি": "sc-everyday", "একক": "sc-everyday", "তাপমাত্রা ও বিদ্যুৎ": "sc-everyday", "বিজ্ঞানী ও আবিষ্কার": "sc-everyday", "আলো ও শক্তি": "sc-everyday", "রাশি ও একক": "sc-everyday", "পদার্থবিজ্ঞানের হিসাব": "sc-everyday", "বৈজ্ঞানিক নাম": "sc-life", "রোগ ও জীবাণু": "sc-body", "পুষ্টি ও খাদ্য": "sc-body", "মানবদেহ ও জীববিজ্ঞান": "sc-body" },
-      "planned": [
-        ["পরিমাপ ও একক", 2], ["বল, কাজ, শক্তি ও ক্ষমতা", 2], ["তাপ ও তাপমাত্রা", 2], ["আলো", 3], ["শব্দ", 2], ["বিদ্যুৎ ও চুম্বক", 3],
-        ["পরমাণু ও পর্যায় সারণি", 2], ["এসিড, ক্ষার ও লবণ", 2], ["দৈনন্দিন রসায়ন", 3], ["কোষ ও জিন", 2], ["মানবদেহের তন্ত্রসমূহ", 3],
-        ["রোগ ও প্রতিকার", 3], ["পুষ্টি ও ভিটামিন", 3], ["মহাকাশ ও সৌরজগৎ", 2], ["পরিবেশ ও দুর্যোগ", 2]
-      ]
+      "files": ["general/science/lessons.js", "general/science/lessons2.js", "general/science/lessons3.js", "general/science/lessons4.js", "general/science/qbank.js", "general/science/qbank2.js", "general/science/qbank3.js", "general/science/tricks.js"],
+      "imp": { "sc-body": 3, "sc-physics": 2, "sc-everyday": 3, "sc-life": 2, "sc-measure": 2, "sc-force": 2, "sc-heat": 2, "sc-light": 3, "sc-sound": 2, "sc-electric": 3, "sc-atom": 2, "sc-acid": 2, "sc-chem-daily": 3, "sc-cell": 2, "sc-systems": 3, "sc-disease": 3, "sc-nutrition": 3, "sc-space": 2, "sc-environment": 3 },
+      "topicMap": { "মৌল ও প্রতীক": "sc-atom", "যৌগ ও সংকেত": "sc-chem-daily", "অ্যাসিড ও ক্ষার": "sc-acid", "সৌরজগৎ": "sc-space", "ধাতু: সংকর ও আকরিক": "sc-chem-daily", "রসায়নের হিসাব": "sc-atom", "যন্ত্রপাতি": "sc-everyday", "একক": "sc-measure", "তাপমাত্রা ও বিদ্যুৎ": "sc-heat", "বিজ্ঞানী ও আবিষ্কার": "sc-everyday", "আলো ও শক্তি": "sc-light", "রাশি ও একক": "sc-measure", "পদার্থবিজ্ঞানের হিসাব": "sc-force", "বৈজ্ঞানিক নাম": "sc-life", "রোগ ও জীবাণু": "sc-disease", "পুষ্টি ও খাদ্য": "sc-nutrition", "মানবদেহ ও জীববিজ্ঞান": "sc-systems", "বিবিধ তথ্য": "sc-everyday", "পরিমাপ ও উপসর্গ": "sc-measure", "একক রূপান্তর": "sc-measure", "বল ও শক্তি": "sc-force", "বল-শক্তির হিসাব": "sc-force", "তাপ ও তাপমাত্রা": "sc-heat", "আলো": "sc-light", "শব্দ": "sc-sound", "বিদ্যুৎ ও চুম্বক": "sc-electric", "বিদ্যুৎ বর্তনী ও বিল": "sc-electric", "পরমাণুর গঠন": "sc-atom", "ইলেকট্রন বিন্যাস ও পর্যায়": "sc-atom", "এসিড-ক্ষার ও pH": "sc-acid", "লবণ ও এর ব্যবহার": "sc-acid", "দৈনন্দিন রসায়ন": "sc-chem-daily", "কোষ ও বংশগতি": "sc-cell", "মানবদেহের তন্ত্র": "sc-systems", "রোগ ও প্রতিরোধ": "sc-disease", "ভিটামিন ও খনিজ": "sc-nutrition", "ক্যালরি ও বিএমআই": "sc-nutrition", "মহাকাশ": "sc-space", "পরিবেশ ও দুর্যোগ": "sc-environment" },
+      "planned": []
     },
     "written": {
       "files": ["general/written/lessons.js", "general/written/lessons2.js", "general/written/qbank.js", "general/written/qbank2.js", "general/written/tricks.js"],
