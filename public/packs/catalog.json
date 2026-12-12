@@ -53,12 +53,10 @@
       "planned": []
     },
     "international": {
-      "files": ["general/international/lessons.js", "general/international/lessons2.js", "general/international/lessons4.js", "general/international/qbank.js", "general/international/qbank3.js", "general/international/tricks.js"],
-      "imp": { "in-un": 3, "in-org": 3, "in-countries": 3, "in-history": 2, "in-awards": 2, "in-climate": 2, "in-conflicts": 2, "in-sports": 2, "in-recent": 3 },
-      "topicMap": { "দেশ ও রাজধানী": "in-countries", "দেশ ও মুদ্রা": "in-countries", "বিভিন্ন দেশের আইনসভা": "in-countries", "বিখ্যাত স্থাপনা": "in-countries", "উপনাম": "in-countries", "নদীতীরের শহর": "in-countries", "দেশ ও মহাদেশ": "in-countries", "বিশ্ব ভূগোল ও বিবিধ": "in-countries", "সংস্থা ও সদর দপ্তর": "in-org", "জাতিসংঘ": "in-un", "আবিষ্কার ও আবিষ্কারক": "in-awards", "আন্তর্জাতিক দিবস": "in-awards", "বিশ্ব ইতিহাস": "in-history", "চলমান সংঘাত ও রোহিঙ্গা": "in-conflicts", "আন্তর্জাতিক খেলাধুলা": "in-sports", "সাম্প্রতিক বিশ্ব": "in-recent" },
-      "planned": [
-        ["বিশ্ব ভূগোল: প্রণালী, সীমারেখা ও মহাসাগর", 3], ["দুই বিশ্বযুদ্ধ ও স্নায়ুযুদ্ধ", 2], ["বিশ্ব অর্থনীতি ও আর্থিক সংস্থা", 2], ["বিখ্যাত ব্যক্তি ও উপাধি", 2]
-      ]
+      "files": ["general/international/lessons.js", "general/international/lessons2.js", "general/international/lessons3.js", "general/international/lessons4.js", "general/international/qbank.js", "general/international/qbank2.js", "general/international/qbank3.js", "general/international/tricks.js"],
+      "imp": { "in-un": 3, "in-org": 3, "in-countries": 3, "in-history": 2, "in-awards": 2, "in-climate": 2, "in-geography": 3, "in-wars": 3, "in-economy": 2, "in-people": 3, "in-conflicts": 2, "in-sports": 2, "in-recent": 3 },
+      "topicMap": { "দেশ ও রাজধানী": "in-countries", "দেশ ও মুদ্রা": "in-countries", "বিভিন্ন দেশের আইনসভা": "in-countries", "বিখ্যাত স্থাপনা": "in-countries", "উপনাম": "in-countries", "নদীতীরের শহর": "in-countries", "দেশ ও মহাদেশ": "in-geography", "বিশ্ব ভূগোল ও বিবিধ": "in-geography", "সংস্থা ও সদর দপ্তর": "in-org", "জাতিসংঘ": "in-un", "আবিষ্কার ও আবিষ্কারক": "in-awards", "আন্তর্জাতিক দিবস": "in-awards", "বিশ্ব ইতিহাস": "in-history", "প্রণালী ও সীমারেখা": "in-geography", "মহাসাগর ও ভৌগোলিক শ্রেষ্ঠত্ব": "in-geography", "অক্ষাংশ, দ্রাঘিমা ও সময়": "in-geography", "বিশ্বযুদ্ধ ও স্নায়ুযুদ্ধ": "in-wars", "আর্থিক সংস্থা ও বাণিজ্য জোট": "in-economy", "অর্থনীতির পরিভাষা ও মুদ্রা কোড": "in-economy", "বিখ্যাত ব্যক্তির উপাধি": "in-people", "অভিযাত্রী, বিজ্ঞানী ও গ্রন্থ": "in-people", "আততায়ীর হাতে নিহত নেতা": "in-people", "চলমান সংঘাত ও রোহিঙ্গা": "in-conflicts", "আন্তর্জাতিক খেলাধুলা": "in-sports", "সাম্প্রতিক বিশ্ব": "in-recent" },
+      "planned": []
     },
     "ict": {
       "files": ["general/ict/lessons.js", "general/ict/lessons2.js", "general/ict/lessons3.js", "general/ict/lessons4.js", "general/ict/qbank.js", "general/ict/qbank2.js", "general/ict/qbank3.js", "general/ict/tricks.js"],
