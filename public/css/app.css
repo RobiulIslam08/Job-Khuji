@@ -576,7 +576,9 @@ textarea.type-input { width: 100%; min-height: 120px; padding: 14px; border: 1px
 .streak-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: .9rem; background: color-mix(in srgb, var(--fire) 14%, var(--card)); color: var(--fire); border: 1px solid color-mix(in srgb, var(--fire) 30%, transparent); }
 .streak-pill.off { filter: grayscale(1); opacity: .7; }
 .streak-pill:hover { text-decoration: none; }
-@media (max-width: 440px) { .topbar #themeBtn, .topbar #notifBtn { display: none; } .topbar .container { gap: 8px; } .logo { font-size: 1.02rem; } .logo .mark { width: 32px; height: 32px; } }
+.logo { white-space: nowrap; }
+@media (max-width: 560px) { .topbar #themeBtn, .topbar #notifBtn { display: none; } }
+@media (max-width: 440px) { .topbar .container { gap: 8px; } .logo { font-size: 1.02rem; } .logo .mark { width: 32px; height: 32px; } }
 
 /* ---------- নিচের ট্যাব-বার ---------- */
 .bottomnav { box-shadow: 0 -6px 24px rgba(0, 0, 0, .07); }
@@ -790,3 +792,80 @@ canvas.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 120;
 /* বড় অক্ষর/ছোট পর্দায় */
 @media (max-width: 380px) { .tiles { gap: 8px; } .tile { padding: 12px; min-height: 104px; } .kpi b { font-size: 1.1rem; } }
 @media print { .rtools, .rprog, .rcard-nav, .sel-pop { display: none !important; } }
+
+/* ---------- সংস্করণ ৩: রিভিশন (ভুলের খাতা, নোট, সারসংক্ষেপ) ---------- */
+.mini-chip { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 5px 11px; font: inherit; font-size: .84rem; cursor: pointer; min-height: 34px; }
+.mini-chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.mini-chip mark { padding: 0 4px; border-radius: 4px; color: inherit; }
+.why-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.okdots { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+.okdots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.okdots i.on { background: var(--brand); }
+.mk .qtext { font-weight: 600; }
+.note-text { white-space: normal; line-height: 1.75; }
+.hl-row { padding: 8px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
+.hl-row:last-child { border-bottom: 0; }
+.hl-row mark { padding: 1px 3px; border-radius: 4px; color: var(--text); }
+.sheet-sec { padding: 4px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; break-inside: avoid; }
+.sheet-sec:last-child { border-bottom: 0; margin-bottom: 0; }
+.sheet-sec h3 { margin: 6px 0 8px; font-size: 1.02rem; }
+.sheet-sec h3 a { color: inherit; }
+.sheet-tbl td { padding: 6px 8px; vertical-align: top; font-size: .92rem; }
+.sheet-tbl td:first-child { width: 52%; color: var(--muted); }
+.lm-day .todo li { padding: 8px 0; }
+.lm-day .row b { font-size: 1.02rem; }
+@media print {
+  .print-sheet { padding: 0 !important; }
+  .sheet-tbl td { font-size: 10pt; padding: 3px 6px; }
+  .hub-head p, .breadcrumb, .track-tabs { display: none !important; }
+}
+.link-btn { background: none; border: 0; padding: 2px 0; color: var(--muted); font: inherit; font-size: .82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn .i { width: 14px; height: 14px; }
+.link-btn:hover { color: var(--accent); }
+/* লাইট মোড: অ্যানিমেশন ও ভারী ছায়া বন্ধ */
+[data-lite] *, [data-lite] *::before, [data-lite] *::after { animation: none !important; transition: none !important; }
+[data-lite] .card, [data-lite] .btn, [data-lite] .tile, [data-lite] .pnode .bub { box-shadow: none !important; }
+[data-lite] .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* মডেল টেস্ট ২.০ */
+.exam-plan .dist { display: flex; flex-wrap: wrap; gap: 6px; }
+.exam-plan.target { border: 2px solid var(--brand); }
+.trend { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 12px; }
+.trend > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.trend i { width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px; }
+.trend span { font-size: .74rem; color: var(--muted); }
+.omr { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 14px; margin-top: 10px; max-height: 340px; overflow: auto; }
+.omr-row { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 10px; }
+.omr-row.cur { background: var(--brand-soft); }
+.omr-row .n { width: 34px; border: 0; background: none; color: var(--muted); font: inherit; font-size: .86rem; text-align: right; cursor: pointer; }
+.omr-row .b { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--card); color: var(--text); font: inherit; font-size: .82rem; cursor: pointer; display: grid; place-items: center; }
+.omr-row .b.on { background: var(--text); color: var(--card); border-color: var(--text); }
+/* খেলায় শিখি */
+.game-top { display: flex; align-items: center; gap: 10px; position: sticky; top: 64px; z-index: 5; }
+.game-score { font-weight: 800; font-size: 1.25rem; color: var(--brand); min-width: 2ch; text-align: center; }
+.game-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: -6px 0 12px; }
+.game-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--gold)); transition: width .2s linear; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mcell { min-height: 58px; border: 2px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 8px 10px; font: inherit; font-size: .92rem; line-height: 1.4; cursor: pointer; box-shadow: 0 3px 0 var(--line); text-align: center; }
+.mcell.sel { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--card)); box-shadow: 0 3px 0 var(--blue); }
+.mcell.gone { visibility: hidden; }
+.mcell.shake { animation: shake .35s; border-color: var(--accent); }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.game-pick .row { gap: 8px; }
+/* লিখিত ও ভাইভা */
+.written-area { width: 100%; min-height: 260px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); color: var(--text); font: inherit; line-height: 1.8; resize: vertical; }
+.written-area:focus { outline: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-color: var(--brand); }
+.model-ans p { margin: 0 0 10px; }
+.right-al { text-align: right; }
+.rub { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
+.rub input { width: 22px; height: 22px; flex: none; }
+.rub span { flex: 1; }
+.viva-card h2 { line-height: 1.5; }
+.viva-card details.model summary { list-style: none; cursor: pointer; }
+.viva-card details.model summary::-webkit-details-marker { display: none; }
+/* হাতে-কলমে */
+.widget-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 14px 0; background: var(--bg-2, var(--bg)); }
+.wg-h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--brand); }
+.wg label { display: flex; justify-content: space-between; font-size: .9rem; margin-top: 8px; }
+.wg input[type=range] { width: 100%; accent-color: var(--brand); }
+.wg .kpi b { font-size: 1.05rem; word-break: break-all; }

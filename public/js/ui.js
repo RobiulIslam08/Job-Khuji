@@ -93,5 +93,13 @@
   function greet() { var h = new Date().getHours(); return h < 5 ? 'শুভ রাত্রি' : h < 12 ? 'শুভ সকাল' : h < 16 ? 'শুভ দুপুর' : h < 19 ? 'শুভ বিকাল' : 'শুভ সন্ধ্যা'; }
   function daysTo(iso) { if (!iso) return null; var d = new Date(iso + 'T00:00:00+06:00'); return Math.ceil((d - Date.now()) / 86400000); }
 
-  window.UI = { ring: ring, stars: stars, IMP: IMP, mlv: mlv, lvbar: lvbar, legend: legend, doyel: doyel, say: say, tile: tile, sheet: sheet, confetti: confetti, bars: bars, heat: heat, greet: greet, daysTo: daysTo };
+  var loaded = {};
+  function loadScript(src) {
+    return loaded[src] = loaded[src] || new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = src; s.onload = res;
+      s.onerror = function () { delete loaded[src]; s.remove(); rej(); };
+      document.body.appendChild(s);
+    });
+  }
+  window.UI = { loadScript: loadScript, ring: ring, stars: stars, IMP: IMP, mlv: mlv, lvbar: lvbar, legend: legend, doyel: doyel, say: say, tile: tile, sheet: sheet, confetti: confetti, bars: bars, heat: heat, greet: greet, daysTo: daysTo };
 })();

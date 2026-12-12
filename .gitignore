@@ -4,6 +4,11 @@ node_modules/
 # Runtime cache — the server rebuilds these from the Teletalk API automatically
 data/*.json
 
+# User reports and submitted question papers (reviewed locally, never committed)
+data/reports.jsonl
+data/reports-done.jsonl
+data/submissions/
+
 # Local editor / tool settings
 .claude/
 .vscode/

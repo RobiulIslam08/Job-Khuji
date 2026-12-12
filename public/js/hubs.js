@@ -2,7 +2,9 @@
 (function () {
   var esc = U.esc, bn = U.bn, icon = U.icon, store = U.store;
   // পরের পর্যায়ের ফিচার তৈরি হলে তবেই তার লিংক দেখায় (অচল লিংক নয়)
-  function has(name) { return !!window[name]; }
+  // খেলা, লিখিত ও ভাইভা দরকারের সময় নামানো হয় (app.js-এর lazy), তাই সেগুলো সবসময় উপলব্ধ
+  var LAZY = { Games: 1, Written: 1, Viva: 1, Widgets: 1 };
+  function has(name) { return !!window[name] || !!LAZY[name]; }
   function today() { return U.dayNumber(Date.now()); }
   function openMistakes() { var M = Track.mistakes(); return Object.keys(M).filter(function (k) { return !M[k].done; }).length; }
   function noteCount() { return Object.keys(store.get('notes', {})).length + Object.keys(store.get('hl', {})).length; }
@@ -115,6 +117,7 @@
       UI.tile({ href: '#/map', icon: 'map', title: 'দক্ষতা মানচিত্র', sub: 'কোন টপিক শেখা, কোনটি বাকি', color: 'var(--m3)' }) +
       UI.tile({ href: '#/tricks', icon: 'brain', title: 'মনে রাখার কৌশল', sub: 'স্মরণসূত্র ও শিক্ষকদের পদ্ধতি', color: 'var(--purple)' }) +
       UI.tile({ href: '#/search', icon: 'search', title: 'পাঠ্যসূচিতে খুঁজুন', sub: 'যেকোনো টপিক বা শব্দ', color: 'var(--blue)' }) +
+      UI.tile({ href: '#/lab', icon: 'zap', title: 'হাতে-কলমে', sub: 'ওহমের সূত্র, সংখ্যা পদ্ধতি, জমির একক', color: 'var(--gold)' }) +
       '</div>' + Prep.studyMethod();
   }
   function subjectCard(sid) {
@@ -199,7 +202,8 @@
       has('Games') ? { href: '#/games', icon: 'game', title: 'খেলায় শিখি', sub: 'মিলাও ও ৬০ সেকেন্ডের স্পিড রাউন্ড', color: 'var(--gold)' } : null,
       has('Written') ? { href: '#/written', icon: 'pen', title: 'লিখিত অনুশীলন', sub: 'পত্র, অনুবাদ, রচনা — মডেল উত্তরসহ', color: 'var(--brand)' } : null,
       has('Viva') ? { href: '#/viva', icon: 'mic', title: 'ভাইভা প্রস্তুতি', sub: 'সম্ভাব্য প্রশ্ন, টাইমার ও নিজের রেকর্ড', color: 'var(--blue)' } : null,
-      { href: '#/typing', icon: 'key', title: 'টাইপিং পরীক্ষা', sub: 'বাংলা ও ইংরেজি গতি', color: 'var(--muted)' }
+      { href: '#/typing', icon: 'key', title: 'টাইপিং পরীক্ষা', sub: 'বাংলা ও ইংরেজি গতি', color: 'var(--muted)' },
+      { href: '#/submit', icon: 'flag', title: 'প্রশ্নপত্র জমা দিন', sub: 'আপনার পরীক্ষার প্রশ্ন সবার কাজে লাগান', color: 'var(--brand-3, var(--brand))' }
     ].filter(Boolean);
     var last = hist.slice(-8);
     app.innerHTML = '<div class="hub-head"><div><h1>অনুশীলন</h1><p>নিজে উত্তর মনে করার চেষ্টাই সবচেয়ে কার্যকর শেখা — প্রতিদিন কিছু প্রশ্ন করুন।</p></div></div>' +
@@ -269,7 +273,7 @@
         return '<div class="bdg' + (b.at ? '' : ' lock') + '" title="' + esc(b.desc) + '"><span class="e">' + b.icon + '</span><b>' + esc(b.name) + '</b><small>' + (b.at ? U.fmtDate(b.at) : esc(b.desc)) + '</small></div>';
       }).join('') + '</div>', '', 'margin-top:12px') +
       card('<h3>লক্ষ্য ও সেটিংস</h3><div class="small" style="margin-bottom:10px">' + (e ? 'লক্ষ্য-পদ: <b>' + esc(e.name) + '</b>' + (p.tech ? ' (' + esc((Packs.meta(p.tech) || {}).name || p.tech) + ')' : '') + (p.date ? ' · পরীক্ষা: ' + U.fmtDate(p.date + 'T00:00:00+06:00') : '') + ' · দৈনিক লক্ষ্য ' + bn(p.goal) + ' মিনিট' : 'লক্ষ্য-পদ এখনো বাছাই করেননি।') + '</div>' +
-        '<div class="row"><a class="btn sm" href="#/start">' + icon('target') + 'লক্ষ্য বদলান</a><a class="btn sm ghost" href="#/settings">' + icon('gear') + 'সেটিংস ও ব্যাকআপ</a><a class="btn sm ghost" href="#/about">' + icon('info') + 'পরিচিতি</a></div>', '', 'margin-top:12px');
+        '<div class="row"><a class="btn sm" href="#/start">' + icon('target') + 'লক্ষ্য বদলান</a><a class="btn sm ghost" href="#/settings">' + icon('gear') + 'সেটিংস ও ব্যাকআপ</a><a class="btn sm ghost" href="#/offline">' + icon('download') + 'অফলাইন প্যাক</a><a class="btn sm ghost" href="#/about">' + icon('info') + 'পরিচিতি</a></div>', '', 'margin-top:12px');
   }
 
   /* ---------- চাকরি ---------- */

@@ -397,6 +397,17 @@
     return out.slice(0, 8);
   }
 
+  // বিজ্ঞপ্তির পদবি থেকে লক্ষ্য-পরীক্ষা চিনে এক চাপে প্রস্তুতি শুরু
+  function prepTarget(j) {
+    if (!window.EXAMS || !window.Track) return '';
+    var title = (j.titleBn || '') + ' ' + (j.titleEn || ''), e = EXAMS.matchTitle(title);
+    if (!e) return '<p class="small muted">এই পদের পরীক্ষার কাঠামো এখনো তালিকায় নেই; নিচের সাধারণ প্রস্তুতি দিয়ে শুরু করুন।</p>';
+    var tech = e.techs ? EXAMS.techOf(title) : null, p = Track.profile(), same = p.exam === e.id && (!e.techs || p.tech === tech);
+    var tm = tech && Packs.meta(tech);
+    return '<div class="goal-card" style="margin-bottom:12px"><div style="flex:1;min-width:0"><b>' + esc(e.name) + (tm ? ' · ' + esc(tm.name) : '') + '</b><div class="small muted">' + bn(e.grade) + ' গ্রেড · ' + e.stages.map(function (s) { return esc(s.name) + (s.marks ? ' ' + bn(s.marks) : ''); }).join(', ') + '</div>' +
+      (e.techs && !tech ? '<div class="small muted">পদবি থেকে টেকনোলজি বোঝা যায়নি; পরের ধাপে বেছে নিন।</div>' : '') + '</div>' +
+      (same ? '<a class="btn" href="#/path">' + icon('check') + 'আমার পথ খুলুন</a>' : (e.techs && !tech ? '<a class="btn" href="#/start">' + icon('target') + 'প্রস্তুতি শুরু করুন</a>' : '<button class="btn" id="prepGo" data-e="' + e.id + '" data-t="' + (tech || '') + '">' + icon('target') + 'এই পদের প্রস্তুতি শুরু করুন</button>')) + '</div>';
+  }
   function renderDetail(app, id) {
     app.innerHTML = '<div class="card">' + skeleton(1) + '</div>';
     markRead(id);
@@ -446,10 +457,17 @@
         (st.k !== 'closed' && window.Tools ? Tools.smsBox(j) : '') + '<div class="notice-strip small" style="margin-top:14px">' + icon('info') + '<span>আবেদনের আগে মূল বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা, কোটা, জেলা ও আবেদন ফি অবশ্যই মিলিয়ে নিন। ফরম জমার পর ৭২ ঘণ্টার মধ্যে ফি জমা না দিলে আবেদন বাতিল হয়ে যায়।</span></div>' +
         '</div>' +
         (d.pdf ? '<div class="card"><div class="row"><h2 style="margin:0">বিজ্ঞপ্তি</h2><span class="spacer"></span><button class="btn ghost sm" id="showPdf">' + icon('pdf') + 'এখানেই দেখুন</button></div><div id="pdfBox"></div></div>' : '') +
-        '<div class="card"><h2>এই পদের জন্য প্রস্তুতি</h2><div class="grid cols-2">' +
+        '<div class="card"><h2>এই পদের জন্য প্রস্তুতি</h2>' + prepTarget(j) + '<div class="grid cols-2">' +
         prepSuggest(j).map(function (p) { return '<a class="btn ghost" style="justify-content:flex-start" href="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</div></div>' +
         (others.length ? '<div class="section-title"><h2>একই প্রতিষ্ঠানের অন্যান্য পদ (' + bn(others.length) + ')</h2></div><div id="others">' + others.map(function (o) { return card(o); }).join('') + '</div>' : '');
 
+      var pt = app.querySelector('#prepGo');
+      if (pt) pt.onclick = function () {
+        var ex = EXAMS.get(pt.getAttribute('data-e')), tech = pt.getAttribute('data-t') || null;
+        Track.profile({ exam: ex.id, tech: tech, track: tech || 'general', onboarded: true, skipped: false });
+        UI.confetti(); U.toast('লক্ষ্য-পদ ঠিক হলো: ' + ex.name);
+        location.hash = Track.profile().date ? '#/path' : '#/start';
+      };
       app.querySelector('#saveBtn').onclick = function () { this.querySelector('span').textContent = toggleSave(j) ? 'সংরক্ষিত ✓' : 'সংরক্ষণ করুন'; };
       app.querySelector('#shareBtn').onclick = function () {
         var text = j.titleBn + ' — ' + j.org.nameBn + '\nপদ: ' + (j.vacancy ? bn(j.vacancy) : 'নির্দিষ্ট নয়') + ', শেষ তারিখ: ' + U.fmtDate(j.deadline) + '\nআবেদন: ' + (j.applyUrl || '');

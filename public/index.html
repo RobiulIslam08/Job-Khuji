@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css?v=10" />
+  <link rel="stylesheet" href="css/app.css?v=11" />
   <script>
     // থিম, ফন্ট ও অক্ষরের আকার আগেই প্রয়োগ — পাতা খোলার মুহূর্তে যেন ঝলক না দেখা যায়
     (function () {
@@ -20,6 +20,7 @@
       var t = localStorage.getItem('ck_theme');
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
+      if (localStorage.getItem('ck_lite') === '1') d.setAttribute('data-lite', '1');
       var f = localStorage.getItem('ck_font') || 'sans';
       d.setAttribute('data-font', f);
       var size = parseInt(localStorage.getItem('ck_fsize') || '100', 10);
@@ -151,24 +152,26 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/grade.js?v=10"></script>
-  <script src="js/util.js?v=10"></script>
-  <script src="js/ui.js?v=10"></script>
+  <script src="js/grade.js?v=11"></script>
+  <script src="js/util.js?v=11"></script>
+  <script src="js/ui.js?v=11"></script>
   <script src="packs/manifest.js"></script>
-  <script src="js/packs.js?v=10"></script>
-  <script src="data/exams.js?v=10"></script>
-  <script src="js/track.js?v=10"></script>
-  <script src="js/qbank.js?v=10"></script>
-  <script src="js/pastparse.js?v=10"></script>
-  <script src="js/jobs.js?v=10"></script>
-  <script src="js/prep.js?v=10"></script>
-  <script src="js/tools.js?v=10"></script>
-  <script src="js/bank.js?v=10"></script>
-  <script src="js/past.js?v=10"></script>
-  <script src="js/tricks.js?v=10"></script>
-  <script src="js/hubs.js?v=10"></script>
-  <script src="js/path.js?v=10"></script>
-  <script src="js/reader.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/packs.js?v=11"></script>
+  <script src="data/exams.js?v=11"></script>
+  <script src="js/track.js?v=11"></script>
+  <script src="js/qbank.js?v=11"></script>
+  <script src="js/pastparse.js?v=11"></script>
+  <script src="js/jobs.js?v=11"></script>
+  <script src="js/prep.js?v=11"></script>
+  <script src="js/tools.js?v=11"></script>
+  <script src="js/bank.js?v=11"></script>
+  <script src="js/past.js?v=11"></script>
+  <script src="js/tricks.js?v=11"></script>
+  <script src="js/hubs.js?v=11"></script>
+  <script src="js/path.js?v=11"></script>
+  <script src="js/reader.js?v=11"></script>
+  <script src="js/review.js?v=11"></script>
+  <script src="js/support.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

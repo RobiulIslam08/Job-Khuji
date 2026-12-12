@@ -96,7 +96,7 @@
       }).join('') + '</div>' +
       '<div class="explain' + (show && q.e ? '' : ' hide') + '">' + (q.e || '') + '</div>' +
       '<div class="row small muted" style="margin-top:6px">' + (sub ? '<a class="chip gray" href="#/bank/' + sub.id + '">' + esc(sub.name) + '</a>' : '') + '<span class="chip gray">' + esc(q.t) + '</span>' + st +
-      (q.lesson ? '<a href="#/learn/' + q.lesson + '">সংশ্লিষ্ট পাঠ</a>' : '') + '</div></div>';
+      (q.lesson ? '<a href="#/learn/' + q.lesson + '">সংশ্লিষ্ট পাঠ</a>' : '') + (window.Support ? '<span class="spacer"></span>' + Support.keep(q) : '') + '</div></div>';
   }
   function bindList(root, list) {
     var by = {}; list.forEach(function (q) { by[q.id] = q; });

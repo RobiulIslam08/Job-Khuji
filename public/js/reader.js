@@ -107,7 +107,7 @@
     function section(i) { return '<section class="rchunk" data-k="' + i + '">' + (i === 0 && intro ? '<p class="intro">' + intro + '</p>' : '') + chunks[i] + '</section>'; }
     function drawCard() {
       lb.innerHTML = section(k);
-      applyHls(lb, lid);
+      applyHls(lb, lid); hydrate();
       var dots = app.querySelector('#dots');
       if (dots) dots.innerHTML = chunks.map(function (_, i) { return '<i class="' + (i === k ? 'on' : '') + '"></i>'; }).join('');
       app.querySelector('#cprev').disabled = k === 0;
@@ -135,9 +135,13 @@
         box.querySelector('#cbtn').innerHTML = '<span class="small muted">' + (b.getAttribute('data-r') === '1' ? 'চমৎকার! কার্ডটি ৩ দিন পর আবার আসবে।' : 'কোনো সমস্যা নেই — আজই রিভিশনে কার্ডটি আবার আসবে।') + '</span>';
       });
     }
+    function hydrate() {
+      if (!lb.querySelector('[data-widget]')) return;
+      (window.Widgets ? Promise.resolve() : UI.loadScript('js/widgets.js?v=11')).then(function () { if (lb.isConnected) Widgets.mount(lb); }).catch(function () { });
+    }
     function drawScroll() {
       lb.innerHTML = chunks.map(function (_, i) { return section(i); }).join('');
-      applyHls(lb, lid);
+      applyHls(lb, lid); hydrate();
       after.style.display = '';
       if (k > 0) { var el = lb.querySelector('.rchunk[data-k="' + k + '"]'); if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 60); }
     }
@@ -278,7 +282,7 @@
   }
 
   /* হাইলাইটের শিট: রং বদল, নোট, মুছে ফেলা */
-  function hlSheet(id, lb) {
+  function hlSheet(id, lb, after) {
     var h = store.get('hl', {})[id]; if (!h) return;
     UI.sheet('<h3>হাইলাইট</h3><blockquote class="intro" style="margin:0 0 10px">' + esc(h.text) + '</blockquote>' +
       '<div class="row" id="cols" style="margin-bottom:10px">' + [1, 2, 3, 4].map(function (c) { return '<button class="btn sm ghost' + (h.c === c ? ' on' : '') + '" data-c="' + c + '"><mark class="hlc c' + c + '">রং ' + bn(c) + '</mark></button>'; }).join('') + '</div>' +
@@ -290,17 +294,17 @@
         el.querySelector('#sv').onclick = function () {
           h.c = col; h.note = el.querySelector('#nt').value.trim(); h.u = Date.now(); saveHl(Object.assign({ id: id }, h));
           if (lb) lb.querySelectorAll('mark[data-h="' + id + '"]').forEach(function (m) { m.className = 'hlc c' + col + (h.note ? ' noted' : ''); });
-          close(); U.toast('সংরক্ষিত হলো');
+          close(); U.toast('সংরক্ষিত হলো'); after && after();
         };
         el.querySelector('#del').onclick = function () {
           delHl(id);
           if (lb) lb.querySelectorAll('mark[data-h="' + id + '"]').forEach(function (m) { while (m.firstChild) m.parentNode.insertBefore(m.firstChild, m); m.remove(); });
-          close(); U.toast('হাইলাইট মুছে ফেলা হলো');
+          close(); U.toast('হাইলাইট মুছে ফেলা হলো'); after && after();
         };
       });
   }
   /* পাঠ বা প্রশ্নের নোট */
-  function noteSheet(o) {
+  function noteSheet(o, after) {
     var N = store.get('notes', {}), id = o.id || ('l:' + o.lid), cur = N[id] || {};
     UI.sheet('<h3>' + icon('note') + ' আমার নোট</h3><div class="small muted" style="margin-bottom:8px">' + esc(o.title || '') + '</div>' +
       '<textarea id="nt" placeholder="এই পাঠ নিয়ে নিজের ভাষায় নোট, শর্টকাট বা মনে রাখার কৌশল লিখুন…">' + esc(cur.text || '') + '</textarea>' +
@@ -310,9 +314,9 @@
         el.querySelector('#sv').onclick = function () {
           var t = el.querySelector('#nt').value.trim(), A = store.get('notes', {});
           if (!t) { delete A[id]; } else A[id] = { lid: o.lid || null, sid: o.sid || null, qid: o.qid || null, title: o.title || '', text: t, tags: el.querySelector('#tg').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean), t: cur.t || Date.now(), u: Date.now() };
-          store.set('notes', A); close(); U.toast(t ? 'নোট সংরক্ষিত হলো' : 'নোট মুছে ফেলা হলো');
+          store.set('notes', A); close(); U.toast(t ? 'নোট সংরক্ষিত হলো' : 'নোট মুছে ফেলা হলো'); after && after();
         };
-        var d = el.querySelector('#del'); if (d) d.onclick = function () { var A = store.get('notes', {}); delete A[id]; store.set('notes', A); close(); U.toast('নোট মুছে ফেলা হলো'); };
+        var d = el.querySelector('#del'); if (d) d.onclick = function () { var A = store.get('notes', {}); delete A[id]; store.set('notes', A); close(); U.toast('নোট মুছে ফেলা হলো'); after && after(); };
       });
   }
 

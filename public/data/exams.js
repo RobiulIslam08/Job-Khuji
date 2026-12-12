@@ -65,7 +65,9 @@
       main: 90, marks: { bangla: 25, english: 25, math: 13, science: 7, bangladesh: 12, international: 8 },
       // গণিত/বিজ্ঞান ও বাংলাদেশ/আন্তর্জাতিকের ভেতরের ভাগ বিধিমালায় নেই; মডেলে আনুমানিক ভাগ
       model: { time: 90, neg: 0.5, dist: { bangla: 25, english: 25, math: 13, science: 7, bangladesh: 12, international: 8 } },
-      match: ['সহকারী শিক্ষক', 'প্রাথমিক বিদ্যালয়', 'প্রধান শিক্ষক']
+      match: ['সহকারী শিক্ষক', 'প্রাথমিক বিদ্যালয়ের শিক্ষক'],
+      // মাধ্যমিক-কলেজ-মাদ্রাসার শিক্ষক ও প্রধান শিক্ষকের (পিএসসি) পরীক্ষা আলাদা
+      exclude: ['মাধ্যমিক', 'উচ্চ বিদ্যালয়', 'কলেজ', 'মাদ্রাসা', 'প্রধান শিক্ষক', 'কারিগরি', 'Secondary', 'High School', 'College']
     },
     {
       id: 'operator', name: 'কম্পিউটার অপারেটর ও ডাটা এন্ট্রি অপারেটর', short: 'কম্পিউটার অপারেটর', grade: '১৩–১৬', g: [13, 16], kind: 'general', rule: 'g13-16',
@@ -112,7 +114,10 @@
   // পদবি থেকে সম্ভাব্য লক্ষ্য-পদ
   function matchTitle(title) {
     var t = String(title || ''), best = null, bl = 0;
-    LIST.forEach(function (e) { (e.match || []).forEach(function (k) { if (t.indexOf(k) !== -1 && k.length > bl) { best = e; bl = k.length; } }); });
+    LIST.forEach(function (e) {
+      if ((e.exclude || []).some(function (x) { return t.indexOf(x) !== -1; })) return;
+      (e.match || []).forEach(function (k) { if (t.indexOf(k) !== -1 && k.length > bl) { best = e; bl = k.length; } });
+    });
     return best;
   }
   // ডিপ্লোমা পদবি থেকে টেকনোলজি

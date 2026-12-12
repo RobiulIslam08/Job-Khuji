@@ -379,6 +379,7 @@
       var f = this.files[0]; if (!f) return;
       f.text().then(function (t) { var o = JSON.parse(t); Object.keys(o).forEach(function (k) { if (k.indexOf('ck_') === 0) localStorage.setItem(k, o[k]); }); U.toast('তথ্য পুনরুদ্ধার হয়েছে'); setTimeout(function () { location.reload(); }, 600); }).catch(function () { U.toast('ফাইলটি পড়া যায়নি'); });
     };
+    if (window.Support) Support.settingsExtra(app);
     app.querySelector('#rs').onclick = function () {
       if (!confirm('পড়ার অগ্রগতি, পুনরাবৃত্তি-কার্ড, পরীক্ষার ফলাফল ও সংরক্ষিত বিজ্ঞপ্তি — সব মুছে যাবে; এটি ফেরানো যাবে না। নিশ্চিত?')) return;
       Object.keys(localStorage).filter(function (k) { return k.indexOf('ck_') === 0 && ['ck_theme', 'ck_font', 'ck_fsize'].indexOf(k) === -1; }).forEach(function (k) { localStorage.removeItem(k); });

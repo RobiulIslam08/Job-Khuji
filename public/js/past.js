@@ -60,7 +60,7 @@
   function toItems(paper) {
     return (paper.questions || []).map(function (q, i) {
       var sid = subjectId(q.subject), s = Prep.subject(sid);
-      return { id: 'pp:' + paper.id + ':' + i, q: esc(q.q), o: q.o.map(esc), a: q.a, e: esc(q.e || ''), t: s ? s.name : (q.subject || 'প্রশ্নপত্র'), subject: sid, src: 'past' };
+      return { id: 'pp:' + paper.id + ':' + i, q: esc(q.q), o: q.o.map(esc), a: q.a, e: esc(q.e || ''), t: q.topic || (s ? s.name : (q.subject || 'প্রশ্নপত্র')), subject: sid, src: 'past' };
     });
   }
   function getPaper(id) {
@@ -252,7 +252,7 @@
       app.querySelector('#print').onclick = function () { window.print(); };
       app.querySelector('#start').onclick = function () {
         Prep.runExam(app, items, +app.querySelector('#neg').value, (p.time || items.length) * 60, {
-          title: esc(p.title), againLabel: 'প্রশ্নপত্রে ফিরুন',
+          title: esc(p.title), mode: 'past', againLabel: 'প্রশ্নপত্রে ফিরুন',
           again: function () { var h = '#/past/view/' + encodeURIComponent(p.id); if (location.hash !== h) location.hash = h; else renderPaper(app, p.id, {}); },
           onDone: function (r) { var S = scores(); S[p.id] = { c: r.c, w: r.w, n: r.n, pct: r.pct, t: Date.now() }; store.set('past_scores', S); }
         });

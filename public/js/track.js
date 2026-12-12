@@ -196,7 +196,8 @@
   // r: {n, c, w, pct, mode}
   function examDone(r) {
     var P = prog();
-    if (r.mode !== 'daily' && r.mode !== 'practice') P.ex++;
+    // শুধু পূর্ণ মডেল টেস্ট ও বিগত প্রশ্নপত্র গোনা হয়; অনুশীলনী, খেলা, ভুলের খাতা বা চেকপয়েন্ট নয়
+    if (r.mode === 'exam' || r.mode === 'past') P.ex++;
     if (r.n >= 20 && r.pct >= 90) P.ace = 1;
     addXP(10, P); saveProg(P); badgeCheck(); emit();
   }

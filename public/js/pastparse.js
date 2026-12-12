@@ -4,20 +4,21 @@
  * বিন্যাস (প্রতি লাইনে একটি প্রশ্ন; ঘর আলাদা হবে “|” অথবা ট্যাব দিয়ে):
  *   # শিরোনাম: …      # প্রতিষ্ঠান: …     # পদ: …     # গ্রেড: …
  *   # তারিখ: ২০২৩-০৫-১২   # উৎস: …   # সময়: ৭০   # বিষয়: বাংলা  (পরের প্রশ্নগুলোর বিষয়)
+ *   # টপিক: সন্ধি  (ঐচ্ছিক; পরের প্রশ্নগুলোর টপিক — প্রশ্নব্যাংকের অধ্যায়ের নামের সঙ্গে মিললে প্রশ্নটি সংশ্লিষ্ট পাঠের সঙ্গে যুক্ত হয়)
  *   প্রশ্ন | বিকল্প ক | বিকল্প খ | বিকল্প গ | বিকল্প ঘ | সঠিক উত্তর (ক/খ/গ/ঘ, a–d, ১–৪) | ব্যাখ্যা (ঐচ্ছিক)
  */
 (function () {
   var KEYS = {
     'শিরোনাম': 'title', 'title': 'title', 'প্রতিষ্ঠান': 'org', 'org': 'org', 'organization': 'org', 'organisation': 'org',
     'পদ': 'post', 'পদের নাম': 'post', 'post': 'post', 'গ্রেড': 'grade', 'grade': 'grade', 'তারিখ': 'date', 'পরীক্ষার তারিখ': 'date', 'date': 'date',
-    'উৎস': 'source', 'source': 'source', 'সময়': 'time', 'time': 'time', 'নেতিবাচক': 'neg', 'negative': 'neg', 'neg': 'neg', 'বিষয়': 'subject', 'subject': 'subject'
+    'উৎস': 'source', 'source': 'source', 'সময়': 'time', 'time': 'time', 'নেতিবাচক': 'neg', 'negative': 'neg', 'neg': 'neg', 'বিষয়': 'subject', 'subject': 'subject', 'টপিক': 'topic', 'অধ্যায়': 'topic', 'topic': 'topic'
   };
   var LET = { 'ক': 0, 'খ': 1, 'গ': 2, 'ঘ': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3, '1': 0, '2': 1, '3': 2, '4': 3 };
   function enDigits(s) { return String(s).replace(/[০-৯]/g, function (d) { return String('০১২৩৪৫৬৭৮৯'.indexOf(d)); }); }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
 
   function parse(text) {
-    var meta = {}, questions = [], errors = [], sub = '';
+    var meta = {}, questions = [], errors = [], sub = '', top = '';
     String(text || '').replace(/\r/g, '').split('\n').forEach(function (line, i) {
       var L = line.trim();
       if (!L) return;
@@ -25,7 +26,8 @@
         var m = L.slice(1).match(/^\s*([^:：]+)[:：]\s*(.*)$/);
         if (m) {
           var k = KEYS[m[1].trim().toLowerCase()];
-          if (k === 'subject') sub = m[2].trim();
+          if (k === 'subject') { sub = m[2].trim(); top = ''; }
+          else if (k === 'topic') top = m[2].trim();
           else if (k) meta[k] = m[2].trim();
         }
         return;
@@ -44,6 +46,7 @@
       var item = { q: q, o: o, a: a };
       if (e) item.e = e;
       if (sub) item.subject = sub;
+      if (top) item.topic = top;
       questions.push(item);
     });
     if (meta.time) meta.time = +enDigits(meta.time).replace(/[^\d.]/g, '') || undefined;

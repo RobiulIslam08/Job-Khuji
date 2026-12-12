@@ -198,7 +198,7 @@
         answered++; if (ok) correct++;
         var ex = document.createElement('div');
         ex.className = 'explain' + (ok ? '' : ' bad');
-        ex.innerHTML = (ok ? '<b>সঠিক।</b> ' : '<b>সঠিক উত্তর: ' + o.q.o[o.q.a] + '।</b> ') + (o.q.e || '');
+        ex.innerHTML = (ok ? '<b>সঠিক।</b> ' : '<b>সঠিক উত্তর: ' + o.q.o[o.q.a] + '।</b> ') + (o.q.e || '') + (window.Support ? ' ' + Support.keep(o.q) : '');
         box.appendChild(ex);
         if (answered === order.length) {
           var pct = Math.round(correct / order.length * 100);
@@ -213,51 +213,98 @@
   };
   function shuffleOpts(q) { return U.shuffle(q.o.map(function (t, i) { return { t: t, right: i === q.a, i: i }; })); }
 
-  /* ---------- মডেল টেস্ট ---------- */
-  // পদভিত্তিক প্রশ্নবিন্যাস (প্রচলিত ধারার আদলে; বিজ্ঞপ্তিতে উল্লিখিত মানবণ্টন দেখে নিন)
-  var PRESETS = [
-    { id: 'g20', name: '১৭–২০ গ্রেড (অফিস সহায়ক, নিরাপত্তা প্রহরী প্রভৃতি)', n: 50, sids: ['bangla', 'english', 'math', 'bangladesh', 'international'] },
-    { id: 'g16', name: '১৩–১৬ গ্রেড (অফিস সহকারী, কম্পিউটার অপারেটর, হিসাব সহকারী)', n: 70, sids: ['bangla', 'english', 'math', 'bangladesh', 'international', 'ict'] },
-    { id: 'g10', name: '১০–১২ গ্রেড (উপ-সহকারী কর্মকর্তা, পরিদর্শক প্রভৃতি)', n: 100, sids: ['bangla', 'english', 'math', 'mental', 'bangladesh', 'international', 'ict', 'science'] }
-  ];
+  /* ---------- মডেল টেস্ট ২.০ ----------
+   * পদের পরীক্ষার কাঠামো (data/exams.js) অনুযায়ী বিষয়ভিত্তিক প্রশ্নসংখ্যা, সময় ও নেতিবাচক নম্বর।
+   * ডিপ্লোমায় টেকনিক্যাল অংশের অনুপাত বদলানো যায় (প্রতিষ্ঠানভেদে আলাদা হয়)। */
+  function examPlan(e, tech, ratio) {
+    var d = e.model.dist, keys = Object.keys(d), N = keys.reduce(function (x, k) { return x + d[k]; }, 0), out = {};
+    var hasT = '$tech' in d, non = keys.filter(function (k) { return k !== '$tech'; }), nonSum = non.reduce(function (x, k) { return x + d[k]; }, 0);
+    var techN = hasT ? Math.round(N * (ratio != null ? ratio : d.$tech / N * 100) / 100) : 0;
+    non.forEach(function (k) { out[k] = hasT ? Math.round(d[k] / nonSum * (N - techN)) : d[k]; });
+    if (hasT) out[tech || e.techs[0]] = techN;
+    // গোল করার বাড়তি/ঘাটতি সবচেয়ে বড় নন-টেকনিক্যাল বিষয়ে, যাতে টেকনিক্যাল অংশের অনুপাত ঠিক থাকে
+    var sum = Object.keys(out).reduce(function (x, k) { return x + out[k]; }, 0), big = non.slice().sort(function (x, y) { return out[y] - out[x]; })[0];
+    out[big] += N - sum;
+    return { dist: out, n: N, time: e.model.time, neg: e.model.neg || 0 };
+  }
+  function pickByDist(dist) {
+    var seen = store.get('bank_seen', {}), picked = [], short = 0;
+    Object.keys(dist).forEach(function (sid) {
+      var pool = U.shuffle(allQuestions([sid])).map(function (q, i) { return { q: q, r: seen[q.id] === undefined ? 0 : seen[q.id] ? 2 : 1, i: i }; })
+        .sort(function (x, y) { return x.r - y.r || x.i - y.i; }).map(function (x) { return x.q; });
+      var take = pool.slice(0, dist[sid]); short += dist[sid] - take.length; [].push.apply(picked, take);
+    });
+    return { qs: picked, short: short };
+  }
   function renderExam(app, params) {
-    var ss = subjects();
-    var pre = params && params.s ? [params.s] : ss.map(function (s) { return s.id; });
-    var hist = store.get('exam_history', []);
-    app.innerHTML = '<h1>মডেল টেস্ট</h1><p class="lead">নিয়োগ পরীক্ষার পরিবেশে নিজেকে যাচাই করুন: নির্ধারিত সময়, প্রতি প্রশ্নে এক নম্বর, প্রয়োজনে প্রতিটি ভুলের জন্য নেতিবাচক নম্বর। পরীক্ষা শেষে বিষয়ভিত্তিক বিশ্লেষণ ও প্রতিটি প্রশ্নের ব্যাখ্যা পাবেন।</p>' +
-      '<div class="card"><h3>পদ অনুযায়ী প্রস্তুত প্রশ্নবিন্যাস</h3><div class="grid cols-3" id="presets">' + PRESETS.map(function (p) {
-        return '<button class="opt" data-p="' + p.id + '" style="display:block"><b>' + p.name + '</b><div class="muted small">' + bn(p.n) + 'টি প্রশ্ন · ' + bn(Math.round(p.n * 0.7)) + ' মিনিট</div></button>';
-      }).join('') + '</div></div>' +
-      '<div class="card"><h3>অথবা নিজে বিষয় বাছাই করুন</h3><div class="grid cols-3" id="subs">' + ss.map(function (s) {
+    params = params || {};
+    var ss = subjects(), prof = window.Track ? Track.profile() : {}, target = prof.exam && EXAMS.get(prof.exam);
+    var pre = params.s ? [params.s] : ss.map(function (s) { return s.id; });
+    var hist = store.get('exam_history', []), ratio = +(store.get('tech_ratio', 0)) || null;
+    function ready(sid) { var m = Packs.meta(sid); return m && m.ready && m.bank; }
+    function planCard(e, isTarget) {
+      var tech = e.techs ? (prof.exam === e.id && prof.tech) || e.techs[0] : null, P = examPlan(e, tech, e.techs ? ratio : null);
+      var miss = Object.keys(P.dist).filter(function (k) { return !ready(k); });
+      return '<div class="card exam-plan' + (isTarget ? ' target' : '') + '" data-e="' + e.id + '"><div class="row"><b style="flex:1;min-width:0">' + esc(e.name) + '</b>' + (isTarget ? '<span class="chip">আপনার লক্ষ্য</span>' : '') + '</div>' +
+        '<div class="small muted" style="margin:4px 0 8px">' + bn(P.n) + 'টি প্রশ্ন · ' + bn(P.time) + ' মিনিট · ' + (P.neg ? 'প্রতি ভুলে ' + bn(P.neg) + ' কর্তন' : 'কর্তন নেই') + ' · ' + ({ current: 'বিধিমালা অনুযায়ী', example: 'সাম্প্রতিক উদাহরণ', typical: 'প্রচলিত ধারা' }[e.status] || '') + '</div>' +
+        '<div class="dist">' + Object.keys(P.dist).map(function (k) { var m = Packs.meta(k); return '<span class="chip ' + (miss.indexOf(k) !== -1 ? 'gray' : '') + '">' + esc(m ? m.name.replace('ডিপ্লোমা: ', '') : k) + ' ' + bn(P.dist[k]) + '</span>'; }).join('') + '</div>' +
+        (e.techs ? '<div class="row small" style="margin-top:8px"><label>টেকনিক্যাল অংশ:</label><select class="input" data-ratio style="width:auto;padding:6px 10px">' + [[0, 'বিধি/উদাহরণ অনুযায়ী (' + bn(e.model.techShare || 40) + '%)'], [40, '৪০%'], [50, '৫০%'], [60, '৬০%'], [70, '৭০%']].map(function (r) { return '<option value="' + r[0] + '"' + ((ratio || 0) === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></div>' : '') +
+        (miss.length ? '<p class="small" style="margin:8px 0 0;color:var(--gold-ink)">' + icon('info') + ' ' + esc(miss.map(function (k) { var m = Packs.meta(k); return m ? m.name : k; }).join(', ')) + ' অংশের প্রশ্ন প্রস্তুত হচ্ছে; আপাতত বাকি অংশ দিয়ে পরীক্ষা হবে, সময়ও সেই অনুপাতে কমবে।</p>' : '') +
+        '<button class="btn block" data-go style="margin-top:10px">' + icon('test') + 'পূর্ণ মডেল টেস্ট শুরু করুন</button></div>';
+    }
+    var others = EXAMS.list.filter(function (e) { return e.model && (!target || e.id !== target.id); });
+    var last = hist.slice(-10), prev = hist.length > 1 ? hist[hist.length - 2] : null, lastH = hist[hist.length - 1];
+    app.innerHTML = '<div class="hub-head"><div><h1>মডেল টেস্ট</h1><p>আসল পরীক্ষার মতো: পদের নম্বর-বণ্টন অনুযায়ী প্রশ্ন, নির্ধারিত সময় আর নেতিবাচক নম্বর। শেষে বিষয়ভিত্তিক বিশ্লেষণ, সময়ের হিসাব ও প্রতিটি প্রশ্নের ব্যাখ্যা।</p></div></div>' +
+      (target && target.model ? planCard(target, true) : '<div class="card">' + UI.say('লক্ষ্য-পদ বাছাই করলে সেই পরীক্ষার আসল কাঠামোয় মডেল টেস্ট সাজিয়ে দেব।') + '<a class="btn ghost" href="#/start">' + icon('target') + 'লক্ষ্য-পদ বাছাই করুন</a></div>') +
+      (last.length ? '<div class="card"><div class="row"><h3 style="margin:0">আগের ফলাফল</h3><span class="spacer"></span>' + (prev ? '<span class="chip ' + (lastH.pct >= prev.pct ? '' : 'red') + '">' + (lastH.pct >= prev.pct ? '▲ ' : '▼ ') + bn(Math.abs(lastH.pct - prev.pct)) + '% আগেরটির তুলনায়</span>' : '') + '</div>' +
+        '<div class="trend" role="img" aria-label="শেষ ' + bn(last.length) + 'টি মডেল টেস্টের ফলাফল">' + last.map(function (h) { return '<div title="' + U.fmtDate(h.t) + ' · ' + esc(h.title || '') + ': ' + bn(h.pct) + '%"><i style="height:' + Math.max(4, h.pct) + '%;background:' + (h.pct >= 60 ? 'var(--brand)' : h.pct >= 40 ? 'var(--gold)' : 'var(--accent)') + '"></i><span>' + bn(h.pct) + '</span></div>'; }).join('') + '</div>' +
+        '<details style="margin-top:8px"><summary class="small">বিস্তারিত তালিকা</summary>' + H.tbl(['তারিখ', 'পরীক্ষা', 'সঠিক/ভুল', 'প্রাপ্ত নম্বর'], hist.slice(-10).reverse().map(function (h) { return [U.fmtDate(h.t), esc(h.title || 'মডেল টেস্ট'), bn(h.c) + '/' + bn(h.w), '<b>' + bn(h.score) + '</b>/' + bn(h.n) + ' (' + bn(h.pct) + '%)']; })) + '</details></div>' : '') +
+      '<div class="section-title"><h2>বিষয়ভিত্তিক সেকশনাল টেস্ট</h2></div><div class="card"><p class="small muted" style="margin-top:0">একটি বিষয়ের ২০টি প্রশ্ন, ১৫ মিনিট — দুর্বল বিষয় আলাদা করে ঝালাই করতে।</p><div class="row" id="secs">' + ss.filter(function (s) { return ready(s.id); }).map(function (s) { return '<button class="mini-chip" data-sec="' + s.id + '">' + esc(s.emoji) + ' ' + esc(s.name) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="section-title"><h2>অন্যান্য পদের মডেল টেস্ট</h2></div><div class="grid cols-2">' + others.map(function (e) { return planCard(e, false); }).join('') + '</div>' +
+      '<div class="section-title"><h2>নিজের মতো সাজান</h2></div><div class="card"><div class="grid cols-3" id="subs">' + ss.filter(function (s) { return ready(s.id); }).map(function (s) {
         return '<label class="opt" style="align-items:center"><input type="checkbox" value="' + s.id + '"' + (pre.indexOf(s.id) !== -1 ? ' checked' : '') + '> ' + glyph(s, true) + ' <span>' + esc(s.name) + ' <span class="muted small">(' + bn(bankSize(s.id)) + ')</span></span></label>';
       }).join('') + '</div>' +
       '<div class="grid cols-3" style="margin-top:14px"><div><label class="small"><b>প্রশ্নসংখ্যা</b></label><select class="input" id="n"><option value="20">২০টি (১৪ মিনিট)</option><option value="50" selected>৫০টি (৩৫ মিনিট)</option><option value="70">৭০টি (৪৯ মিনিট)</option><option value="100">১০০টি (৭০ মিনিট)</option></select></div>' +
       '<div><label class="small"><b>নেতিবাচক নম্বর</b></label><select class="input" id="neg"><option value="0.25">প্রতি ভুলে ০.২৫ কর্তন</option><option value="0">কর্তন নেই</option><option value="0.5">প্রতি ভুলে ০.৫০ কর্তন</option></select></div>' +
-      '<div style="display:flex;align-items:flex-end"><button class="btn block" id="start">' + icon('test') + 'পরীক্ষা শুরু করুন</button></div></div></div>' +
-      (hist.length ? '<div class="card"><h3>পূর্ববর্তী ফলাফল</h3>' + H.tbl(['তারিখ', 'প্রশ্ন', 'সঠিক', 'ভুল', 'প্রাপ্ত নম্বর'], hist.slice(-10).reverse().map(function (h) { return [U.fmtDate(h.t), bn(h.n), bn(h.c), bn(h.w), '<b>' + bn(h.score) + '</b> (' + bn(h.pct) + '%)']; })) + '</div>' : '');
-    function begin(sids, n, neg) {
-      // আগে না-দেখা প্রশ্ন, তারপর আগে ভুল হওয়া, সবশেষে আয়ত্তে থাকা প্রশ্ন
-      app.innerHTML = '<div class="card center muted">প্রশ্ন সাজানো হচ্ছে…</div>';
-      Packs.ensure(sids).then(function () { begin2(sids, n, neg); }).catch(function () { U.toast('প্রশ্ন নামানো যায়নি; ইন্টারনেট সংযোগ দেখুন'); });
+      '<div style="display:flex;align-items:flex-end"><button class="btn block" id="start">' + icon('test') + 'পরীক্ষা শুরু করুন</button></div></div></div>';
+    function loading() { app.innerHTML = '<div class="card center muted" style="padding:40px 16px"><div class="spinner"></div>প্রশ্ন সাজানো হচ্ছে…</div>'; window.scrollTo(0, 0); }
+    function fail() { U.toast('প্রশ্ন নামানো যায়নি; ইন্টারনেট সংযোগ দেখুন'); renderExam(app, params); }
+    function startPlan(e) {
+      var tech = e.techs ? (prof.exam === e.id && prof.tech) || e.techs[0] : null, P = examPlan(e, tech, e.techs ? ratio : null), dist = {};
+      Object.keys(P.dist).forEach(function (k) { if (ready(k) && P.dist[k] > 0) dist[k] = P.dist[k]; });
+      if (!Object.keys(dist).length) return U.toast('এই পরীক্ষার প্রশ্ন এখনো প্রস্তুত হয়নি');
+      loading();
+      Packs.ensure(Object.keys(dist)).then(function () {
+        var r = pickByDist(dist), n = r.qs.length, sec = Math.round(P.time * 60 * n / P.n);
+        runExam(app, U.shuffle(r.qs), P.neg, sec, { title: esc(e.short || e.name), key: e.id, mode: 'exam' });
+      }).catch(fail);
     }
-    function begin2(sids, n, neg) {
-      var seen = store.get('bank_seen', {});
-      var pool = U.shuffle(allQuestions(sids)).map(function (q, i) { return { q: q, r: seen[q.id] === undefined ? 0 : seen[q.id] ? 2 : 1, i: i }; })
-        .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.q; });
-      var by = {}; pool.forEach(function (q) { (by[q.subject] = by[q.subject] || []).push(q); });
-      var picked = [], keys = Object.keys(by), lim = Math.min(n, pool.length);
-      while (picked.length < lim) keys.forEach(function (k) { if (by[k].length && picked.length < lim) picked.push(by[k].shift()); });
-      runExam(app, U.shuffle(picked), neg, Math.round(picked.length * 0.7) * 60);
+    function begin(sids, n, neg, title, sec) {
+      loading();
+      Packs.ensure(sids).then(function () {
+        var seen = store.get('bank_seen', {});
+        var pool = U.shuffle(allQuestions(sids)).map(function (q, i) { return { q: q, r: seen[q.id] === undefined ? 0 : seen[q.id] ? 2 : 1, i: i }; })
+          .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.q; });
+        var by = {}; pool.forEach(function (q) { (by[q.subject] = by[q.subject] || []).push(q); });
+        var picked = [], keys = Object.keys(by), lim = Math.min(n, pool.length);
+        while (picked.length < lim) keys.forEach(function (k) { if (by[k].length && picked.length < lim) picked.push(by[k].shift()); });
+        runExam(app, U.shuffle(picked), neg, sec || Math.round(picked.length * 0.7) * 60, { title: title || 'মডেল টেস্ট', mode: 'exam' });
+      }).catch(fail);
     }
-    app.querySelector('#presets').onclick = function (e) {
-      var b = e.target.closest('[data-p]'); if (!b) return;
-      var p = PRESETS.find(function (x) { return x.id === b.getAttribute('data-p'); });
-      begin(p.sids.filter(function (id) { return subject(id); }), p.n, +app.querySelector('#neg').value);
+    app.onchange = function (ev) {
+      if (!ev.target.hasAttribute('data-ratio')) return;
+      store.set('tech_ratio', +ev.target.value || 0); ratio = +ev.target.value || null;
+      var card = ev.target.closest('.exam-plan'), e = EXAMS.get(card.getAttribute('data-e')), tmp = document.createElement('div');
+      tmp.innerHTML = planCard(e, card.classList.contains('target')); card.replaceWith(tmp.firstChild);
     };
-    app.querySelector('#start').onclick = function () {
-      var sids = [].slice.call(app.querySelectorAll('#subs input:checked')).map(function (x) { return x.value; });
-      if (!sids.length) return U.toast('অন্তত একটি বিষয় বাছাই করুন');
-      begin(sids, +app.querySelector('#n').value, +app.querySelector('#neg').value);
+    app.onclick = function (ev) {
+      var g = ev.target.closest('[data-go]'); if (g) { startPlan(EXAMS.get(g.closest('.exam-plan').getAttribute('data-e'))); return; }
+      var sc = ev.target.closest('[data-sec]'); if (sc) { var s = subject(sc.getAttribute('data-sec')); begin([s.id], 20, 0.5, esc(s.name) + ': সেকশনাল টেস্ট', 15 * 60); return; }
+      if (ev.target.closest('#start')) {
+        var sids = [].slice.call(app.querySelectorAll('#subs input:checked')).map(function (x) { return x.value; });
+        if (!sids.length) return U.toast('অন্তত একটি বিষয় বাছাই করুন');
+        begin(sids, +app.querySelector('#n').value, +app.querySelector('#neg').value);
+      }
     };
   }
 
@@ -267,7 +314,7 @@
     function tickSpent() { var now = Date.now(); spent[shownI] = (spent[shownI] || 0) + (now - shownAt); shownAt = now; shownI = cur; }
     var order = qs.map(function (q) { return { q: q, opts: shuffleOpts(q) }; });
     app.innerHTML = '<div class="lesson"><div class="quiz-top card" style="position:sticky;top:64px;z-index:5"><b>' + (opts.title || 'মডেল টেস্ট') + '</b><span class="muted small" id="prog"></span><span class="spacer"></span><span class="timer" id="timer"></span><button class="btn sm red" id="submit">উত্তরপত্র জমা দিন</button></div>' +
-      '<div class="card" id="qbox"></div><div class="card"><div class="small muted">প্রশ্ন নম্বরে চাপ দিয়ে সরাসরি যেতে পারেন:</div><div class="qnav" id="qnav"></div></div></div>';
+      '<div class="card" id="qbox"></div><div class="card"><div class="row"><span class="small muted" style="flex:1">' + (store.get('omr', false) ? 'OMR-এর মতো বৃত্ত ভরাট করেও উত্তর দেওয়া যায়:' : 'প্রশ্ন নম্বরে চাপ দিয়ে সরাসরি যেতে পারেন:') + '</span><button class="btn sm ghost" id="omrT">' + (store.get('omr', false) ? 'নম্বর-তালিকা' : 'OMR শিট') + '</button></div><div class="qnav" id="qnav"></div></div></div>';
     var qbox = app.querySelector('#qbox'), qnav = app.querySelector('#qnav');
     function draw() {
       tickSpent();
@@ -277,7 +324,10 @@
         '</div></div><div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn ghost sm" id="pv"' + (cur ? '' : ' disabled') + '>' + icon('left') + 'আগের</button>' +
         (ans[cur] != null ? '<button class="btn ghost sm" id="clr">উত্তর মুছুন</button>' : '') +
         '<button class="btn sm" id="nx">' + (cur < order.length - 1 ? 'পরের' + icon('right') : 'শেষ — জমা দিন') + '</button></div>';
-      qnav.innerHTML = order.map(function (_, i) { return '<button data-i="' + i + '" class="' + (ans[i] != null ? 'ans ' : '') + (i === cur ? 'cur' : '') + '">' + bn(i + 1) + '</button>'; }).join('');
+      var omr = store.get('omr', false);
+      qnav.className = omr ? 'omr' : 'qnav';
+      qnav.innerHTML = omr ? order.map(function (_, i) { return '<div class="omr-row' + (i === cur ? ' cur' : '') + '"><button class="n" data-i="' + i + '">' + bn(i + 1) + '</button>' + [0, 1, 2, 3].map(function (k) { return '<button class="b' + (ans[i] === k ? ' on' : '') + '" data-i="' + i + '" data-k="' + k + '" aria-label="প্রশ্ন ' + bn(i + 1) + ', বিকল্প ' + U.LETTERS[k] + '">' + U.LETTERS[k] + '</button>'; }).join('') + '</div>'; }).join('')
+        : order.map(function (_, i) { return '<button data-i="' + i + '" class="' + (ans[i] != null ? 'ans ' : '') + (i === cur ? 'cur' : '') + '">' + bn(i + 1) + '</button>'; }).join('');
       app.querySelector('#prog').textContent = '· উত্তর দেওয়া হয়েছে ' + bn(Object.keys(ans).length) + '/' + bn(order.length);
     }
     qbox.addEventListener('click', function (e) {
@@ -287,7 +337,13 @@
       if (e.target.closest('#clr')) { delete ans[cur]; draw(); }
       if (e.target.closest('#nx')) { if (cur < order.length - 1) { cur++; draw(); } else submit(); }
     });
-    qnav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = +b.getAttribute('data-i'); draw(); } });
+    qnav.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var i = +b.getAttribute('data-i');
+      if (b.hasAttribute('data-k')) { var k = +b.getAttribute('data-k'); if (ans[i] === k) delete ans[i]; else ans[i] = k; cur = i; draw(); return; }
+      cur = i; draw();
+    });
+    app.querySelector('#omrT').onclick = function () { store.set('omr', !store.get('omr', false)); this.textContent = store.get('omr', false) ? 'নম্বর-তালিকা' : 'OMR শিট'; this.previousSibling.textContent = store.get('omr', false) ? 'OMR-এর মতো বৃত্ত ভরাট করেও উত্তর দেওয়া যায়:' : 'প্রশ্ন নম্বরে চাপ দিয়ে সরাসরি যেতে পারেন:'; draw(); };
     app.querySelector('#submit').onclick = function () { submit(); };
     var timerEl = app.querySelector('#timer');
     var tick = function () {
@@ -302,7 +358,11 @@
     function submit(force) {
       if (finished) return;
       var left = order.length - Object.keys(ans).length;
-      if (!force && left && !confirm(bn(left) + 'টি প্রশ্নের উত্তর দেওয়া হয়নি। তবুও উত্তরপত্র জমা দেবেন?')) return;
+      if (!force && left) {
+        UI.sheet('<h3>' + bn(left) + 'টি প্রশ্নের উত্তর দেওয়া হয়নি</h3><p class="muted">তবুও উত্তরপত্র জমা দেবেন? জমা দেওয়ার পর আর বদলানো যাবে না।</p><div class="row"><span class="spacer"></span><button class="btn ghost" data-close>ফিরে যাই</button><button class="btn red" id="yes">জমা দিন</button></div>',
+          function (el, close) { el.querySelector('#yes').onclick = function () { close(); submit(true); }; });
+        return;
+      }
       finished = true; clearInterval(tm); tickSpent();
       var c = 0, w = 0, items = [];
       order.forEach(function (o, i) {
@@ -315,7 +375,7 @@
       if (window.Track) Track.recordMany(items, mode);
       else { var seen = store.get('bank_seen', {}); items.forEach(function (x) { seen[x.q.id] = x.ok ? 1 : 0; if (!x.ok) SRS.addWrong(x.q); }); store.set('bank_seen', seen); }
       var score = Math.max(0, c - w * neg), pct = Math.round(score / order.length * 100);
-      if (!opts.noHistory) { var h = store.get('exam_history', []); h.push({ t: Date.now(), n: order.length, c: c, w: w, score: +score.toFixed(2), pct: pct }); store.set('exam_history', h.slice(-50)); }
+      if (!opts.noHistory) { var h = store.get('exam_history', []); h.push({ t: Date.now(), n: order.length, c: c, w: w, score: +score.toFixed(2), pct: pct, title: String(opts.title || '').replace(/<[^>]+>/g, ''), k: opts.key || null }); store.set('exam_history', h.slice(-50)); }
       opts.onDone && opts.onDone({ c: c, w: w, n: order.length, pct: pct });
       if (window.Track) Track.examDone({ n: order.length, c: c, w: w, pct: pct, mode: mode });
       activity();
@@ -341,7 +401,7 @@
           var a = ans[i], ok = a != null && o.opts[a].right;
           return '<div class="quiz-q"><div class="qtext">' + bn(i + 1) + '. ' + o.q.q + ' ' + (a == null ? '<span class="chip gray">উত্তর দেননি</span>' : ok ? '<span class="chip">সঠিক</span>' : '<span class="chip red">ভুল</span>') + '</div><div class="opts two">' +
             o.opts.map(function (op, k) { return '<div class="opt ' + (op.right ? 'right' : k === a ? 'wrong' : '') + '"><span class="l">' + U.LETTERS[k] + '</span><span>' + op.t + '</span></div>'; }).join('') +
-            '</div>' + (o.q.e || o.q.lesson ? '<div class="explain">' + (o.q.e || '') + (o.q.lesson ? ' <a class="small" href="#/learn/' + o.q.lesson + '">সংশ্লিষ্ট পাঠ</a>' : '') + '</div>' : '') + '</div>';
+            '</div>' + '<div class="explain">' + (o.q.e || '') + (o.q.lesson ? ' <a class="small" href="#/learn/' + o.q.lesson + '">সংশ্লিষ্ট পাঠ</a>' : '') + (window.Support ? ' ' + Support.keep(o.q) : '') + '</div>' + '</div>';
         }).join('') + '</div></div>';
       var ag = app.querySelector('#again');
       // একই ঠিকানায় ফিরে গেলে hashchange ঘটে না, তাই সরাসরি পাতাটি আবার আঁকা হয়
@@ -607,7 +667,7 @@
   window.Prep = {
     renderHome: renderHome, renderSubject: renderSubject, renderLesson: renderLesson, renderExam: renderExam, renderDaily: renderDaily,
     renderRevise: renderRevise, renderTyping: renderTyping, subjectOf: subjectOf, allCards: allCards, subjects: subjects, subject: subject, SRS: SRS, streak: streak, done: done, allQuestions: allQuestions,
-    runExam: runExam, bankSize: bankSize, activity: activity, PRESETS: PRESETS, Quiz: Quiz, setBest: setBest, markDone: markDone, best: best,
+    runExam: runExam, examPlan: examPlan, bankSize: bankSize, activity: activity, Quiz: Quiz, setBest: setBest, markDone: markDone, best: best,
     studyMethod: studyMethod, searchLessons: searchLessons, glyph: glyph, nextLesson: nextLesson, fontStep: fontStep, findLesson: findLesson
   };
 })();

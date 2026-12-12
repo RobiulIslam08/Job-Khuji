@@ -31,19 +31,37 @@
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === name); });
   }
 
-  var TITLES = { learn: 'শিখুন', practice: 'অনুশীলন', review: 'রিভিশন', me: 'আমার যাত্রা', career: 'চাকরি', path: 'আমার শেখার পথ', start: 'লক্ষ্য বাছাই', map: 'দক্ষতা মানচিত্র', checkpoint: 'চেকপয়েন্ট', exams: 'পরীক্ষার কাঠামো', home: '', jobs: 'নিয়োগ বিজ্ঞপ্তি', job: 'বিজ্ঞপ্তির বিস্তারিত', saved: 'সংরক্ষিত বিজ্ঞপ্তি', updates: 'নোটিশ, প্রবেশপত্র ও ফলাফল', prep: 'শিখুন', exam: 'মডেল টেস্ট', daily: 'আজকের অনুশীলনী', revise: 'পুনরাবৃত্তি', typing: 'টাইপিং পরীক্ষা', services: 'সেবাসমূহ', guide: 'আবেদন নির্দেশিকা', photo: 'ছবি ও স্বাক্ষর', age: 'বয়স হিসাব', portals: 'নিয়োগ-পোর্টাল', plan: 'আমার শেখার পথ', settings: 'সেটিংস', search: 'অনুসন্ধান', about: 'পরিচিতি', bank: 'প্রশ্নব্যাংক', past: 'বিগত ও মডেল প্রশ্নপত্র', tricks: 'মনে রাখার কৌশল' };
+  var TITLES = { mistakes: 'ভুলের খাতা', notes: 'আমার নোট ও হাইলাইট', sheets: 'এক পাতার সারসংক্ষেপ', lastminute: 'শেষ মুহূর্তের প্রস্তুতি', submit: 'প্রশ্নপত্র জমা', offline: 'অফলাইন প্যাক', games: 'খেলায় শিখি', written: 'লিখিত অনুশীলন', viva: 'ভাইভা প্রস্তুতি', lab: 'হাতে-কলমে', learn: 'শিখুন', practice: 'অনুশীলন', review: 'রিভিশন', me: 'আমার যাত্রা', career: 'চাকরি', path: 'আমার শেখার পথ', start: 'লক্ষ্য বাছাই', map: 'দক্ষতা মানচিত্র', checkpoint: 'চেকপয়েন্ট', exams: 'পরীক্ষার কাঠামো', home: '', jobs: 'নিয়োগ বিজ্ঞপ্তি', job: 'বিজ্ঞপ্তির বিস্তারিত', saved: 'সংরক্ষিত বিজ্ঞপ্তি', updates: 'নোটিশ, প্রবেশপত্র ও ফলাফল', prep: 'শিখুন', exam: 'মডেল টেস্ট', daily: 'আজকের অনুশীলনী', revise: 'পুনরাবৃত্তি', typing: 'টাইপিং পরীক্ষা', services: 'সেবাসমূহ', guide: 'আবেদন নির্দেশিকা', photo: 'ছবি ও স্বাক্ষর', age: 'বয়স হিসাব', portals: 'নিয়োগ-পোর্টাল', plan: 'আমার শেখার পথ', settings: 'সেটিংস', search: 'অনুসন্ধান', about: 'পরিচিতি', bank: 'প্রশ্নব্যাংক', past: 'বিগত ও মডেল প্রশ্নপত্র', tricks: 'মনে রাখার কৌশল' };
   // নিচের ট্যাব-বারের কোন ট্যাব সক্রিয় থাকবে
   var NAV = {
-    learn: 'learn', prep: 'learn', path: 'learn', start: 'learn', map: 'learn', exams: 'learn', plan: 'learn', search: 'learn',
-    practice: 'practice', bank: 'practice', exam: 'practice', past: 'practice', daily: 'practice', typing: 'practice', checkpoint: 'practice', written: 'practice', viva: 'practice', games: 'practice',
+    learn: 'learn', prep: 'learn', lab: 'learn', path: 'learn', start: 'learn', map: 'learn', exams: 'learn', plan: 'learn', search: 'learn',
+    practice: 'practice', bank: 'practice', exam: 'practice', past: 'practice', daily: 'practice', typing: 'practice', checkpoint: 'practice', submit: 'practice', written: 'practice', viva: 'practice', games: 'practice',
     review: 'review', revise: 'review', mistakes: 'review', notes: 'review', tricks: 'review', lastminute: 'review', sheets: 'review',
     career: 'career', jobs: 'career', job: 'career', saved: 'career', updates: 'career', services: 'career', guide: 'career', photo: 'career', age: 'career', portals: 'career',
     me: 'me', settings: 'me', about: 'me', offline: 'me'
   };
 
+  // খেলা, লিখিত-ভাইভা ও হাতে-কলমে যন্ত্র বড় ফাইল — প্রথমবার দরকারের সময় নামানো হয়
+  var LAZY_V = '11', lazyP = {};
+  function lazy(file, global, fn) {
+    if (window[global]) return fn();
+    var my = routeSeq;
+    app.innerHTML = '<div class="card center muted" style="padding:40px 16px"><div class="spinner"></div>নামানো হচ্ছে…</div>';
+    lazyP[file] = lazyP[file] || new Promise(function (res, rej) {
+      var sc = document.createElement('script'); sc.src = 'js/' + file + '?v=' + LAZY_V; sc.onload = res;
+      sc.onerror = function () { delete lazyP[file]; sc.remove(); rej(); };
+      document.body.appendChild(sc);
+    });
+    lazyP[file].then(function () { if (my === routeSeq) { fn(); fixTitle(); } }).catch(function () {
+      if (my === routeSeq) app.innerHTML = '<div class="empty card">' + icon('info') + '<p>নামানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p><button class="btn" onclick="location.reload()">আবার চেষ্টা</button></div>';
+    });
+  }
+
   function route() {
     var r = parse(), p = r.path, nav = p[0] || 'home';
     routeSeq++;
+    // আগের পাতার ঘটনা-হ্যান্ডলার যেন পরের পাতায় কাজ না করে
+    app.onclick = null; app.onchange = null; app.oninput = null;
     setActive(NAV[nav] || nav);
     paintHeader();
     window.scrollTo(0, 0);
@@ -57,6 +75,16 @@
       case 'start': Path.onboard(app, false); break;
       case 'map': Hubs.map(app); break;
       case 'exams': Path.examInfo(app, p[1]); break;
+      case 'mistakes': Mistakes.render(app, r.q); break;
+      case 'notes': Notebook.render(app, r.q); break;
+      case 'sheets': p[1] ? need([p[1]], function () { Sheets.render(app, p[1], r.q); }, 'tricks') : Sheets.home(app); break;
+      case 'lastminute': LastMinute.render(app); break;
+      case 'submit': Support.renderSubmit(app); break;
+      case 'offline': Support.renderOffline(app); break;
+      case 'games': lazy('games.js', 'Games', function () { Games.render(app, p[1], r.q); }); break;
+      case 'written': lazy('written.js', 'Written', function () { Written.render(app, p[1]); }); break;
+      case 'viva': lazy('written.js', 'Viva', function () { Viva.render(app, p[1]); }); break;
+      case 'lab': lazy('widgets.js', 'Widgets', function () { Widgets.render(app, p[1]); }); break;
       case 'checkpoint': need(Path.checkpointSubjects(+p[1]), function () { Path.checkpoint(app, p[1]); }); break;
       case 'jobs': Jobs.renderList(app, r.q); break;
       case 'job': Jobs.renderDetail(app, p[1]); break;
