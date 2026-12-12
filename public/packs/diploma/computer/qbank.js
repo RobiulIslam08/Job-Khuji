@@ -3,6 +3,9 @@
  * প্রতিটি উত্তর এখানেই গণনা করা হয় (C-এর পূর্ণসংখ্যা ভাগ, পেজ ফল্ট, পোস্টফিক্স ইত্যাদি) — হাতে টাইপ করা উত্তর নেই।
  */
 (function () {
+  /* বাংলা সম্বন্ধ পদ: ব্যঞ্জনান্তে “ের”, স্বরান্তে “র”, ইংরেজি/সংখ্যার পরে “-এর” */
+  function er(w) { w = String(w); var c = w.slice(-1); if (/[A-Za-z0-9)\]%²³'"”]/.test(c)) return w + '-এর'; if (c === 'ং') return w.slice(0, -1) + 'ঙের'; if (c === 'ৎ') return w.slice(0, -1) + 'তের'; if (/[ািীুূৃেৈোৌঅআইঈউঊঋএঐওঔ]/.test(c)) return w + 'র'; return w + 'ের'; }
+
   function pad(s, w) { s = String(s); while (s.length < w) s = '0' + s; return s; }
   function bin(n, w) { return pad(n.toString(2), w || 0); }
   function hex(n) { return n.toString(16).toUpperCase(); }
@@ -763,7 +766,7 @@ void|কোনো মান ফেরত না দেওয়া বোঝা�
 স্ট্যাকে push/pop|O(1)
 সুষম BST-তে খোঁজা|O(log n)
 `);
-    T.fwd(CX, 0, 1, function (r) { return r[0] + ' এর সময়-জটিলতা কত?'; }, t);
+    T.fwd(CX, 0, 1, function (r) { return er(r[0]) + ' সময়-জটিলতা কত?'; }, t);
     var DS = T.table(`
 স্ট্যাক|LIFO (শেষে ঢুকে আগে বের হয়)
 কিউ|FIFO (আগে ঢুকে আগে বের হয়)
