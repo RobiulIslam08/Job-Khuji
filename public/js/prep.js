@@ -36,7 +36,7 @@
 
   /* ---------- অগ্রগতি ---------- */
   function done() { return store.get('lesson_done', {}); }
-  function markDone(lid) { var d = done(); d[lid] = Date.now(); store.set('lesson_done', d); activity(); }
+  function markDone(lid) { var d = done(), first = !d[lid]; d[lid] = Date.now(); store.set('lesson_done', d); activity(); if (first && window.Track) Track.lessonDone(lid); }
   function best() { return store.get('quiz_best', {}); }
   function setBest(lid, pct) { var b = best(); if (!(lid in b) || pct > b[lid]) { b[lid] = pct; store.set('quiz_best', b); } }
   function subjectProgress(s) {
@@ -44,8 +44,12 @@
     return { n: n, total: s.lessons.length, pct: s.lessons.length ? Math.round(n / s.lessons.length * 100) : 0 };
   }
   function activity() {
-    var a = store.get('activity', []), k = U.dayNumber(Date.now());
+    var k = U.dayNumber(Date.now());
+    if (store.get('activity', []).indexOf(k) !== -1) return;
+    if (window.Track) Track.onActive();
+    var a = store.get('activity', []);
     if (a.indexOf(k) === -1) { a.push(k); store.set('activity', a.slice(-400)); }
+    if (window.Track) Track.afterActive();
   }
   function streak() {
     var a = store.get('activity', []), set = {}; a.forEach(function (x) { set[x] = 1; });
@@ -176,7 +180,7 @@
   /* ---------- অনুশীলনী ---------- */
   var Quiz = {
     practice: function (root, qs, onFinish) {
-      var answered = 0, correct = 0;
+      var answered = 0, correct = 0, lastT = Date.now();
       var order = qs.map(function (q) { return { q: q, opts: shuffleOpts(q) }; });
       root.innerHTML = order.map(function (o, i) {
         return '<div class="quiz-q" data-i="' + i + '"><div class="qtext">' + bn(i + 1) + '. ' + o.q.q + '</div><div class="opts two">' +
@@ -187,13 +191,15 @@
         var box = b.closest('.quiz-q'), i = +box.getAttribute('data-i'), o = order[i], k = +b.getAttribute('data-k');
         var ok = o.opts[k].right;
         box.querySelectorAll('.opt').forEach(function (x, j) { x.disabled = true; if (o.opts[j].right) x.classList.add('right'); });
-        if (!ok) { b.classList.add('wrong'); SRS.addWrong(o.q); }
+        if (!ok) b.classList.add('wrong');
+        var now = Date.now();
+        if (window.Track) Track.record(o.q, ok, { pick: o.opts[k].i, ms: now - lastT, mode: 'lesson' }); else if (!ok) SRS.addWrong(o.q);
+        lastT = now;
         answered++; if (ok) correct++;
         var ex = document.createElement('div');
         ex.className = 'explain' + (ok ? '' : ' bad');
         ex.innerHTML = (ok ? '<b>সঠিক।</b> ' : '<b>সঠিক উত্তর: ' + o.q.o[o.q.a] + '।</b> ') + (o.q.e || '');
         box.appendChild(ex);
-        activity();
         if (answered === order.length) {
           var pct = Math.round(correct / order.length * 100);
           root.querySelector('#qres').innerHTML = '<div class="box ' + (pct >= 80 ? 'ex' : pct >= 50 ? 'key' : 'warn') + '"><div class="t">ফলাফল: ' + bn(correct) + '/' + bn(order.length) + ' (' + bn(pct) + '%)</div>' +
@@ -205,7 +211,7 @@
       });
     }
   };
-  function shuffleOpts(q) { return U.shuffle(q.o.map(function (t, i) { return { t: t, right: i === q.a }; })); }
+  function shuffleOpts(q) { return U.shuffle(q.o.map(function (t, i) { return { t: t, right: i === q.a, i: i }; })); }
 
   /* ---------- মডেল টেস্ট ---------- */
   // পদভিত্তিক প্রশ্নবিন্যাস (প্রচলিত ধারার আদলে; বিজ্ঞপ্তিতে উল্লিখিত মানবণ্টন দেখে নিন)
@@ -257,12 +263,14 @@
 
   function runExam(app, qs, neg, seconds, opts) {
     opts = opts || {};
-    var ans = {}, cur = 0, end = Date.now() + seconds * 1000, finished = false;
+    var ans = {}, cur = 0, end = Date.now() + seconds * 1000, finished = false, spent = [], shownAt = Date.now(), shownI = 0;
+    function tickSpent() { var now = Date.now(); spent[shownI] = (spent[shownI] || 0) + (now - shownAt); shownAt = now; shownI = cur; }
     var order = qs.map(function (q) { return { q: q, opts: shuffleOpts(q) }; });
     app.innerHTML = '<div class="lesson"><div class="quiz-top card" style="position:sticky;top:64px;z-index:5"><b>' + (opts.title || 'মডেল টেস্ট') + '</b><span class="muted small" id="prog"></span><span class="spacer"></span><span class="timer" id="timer"></span><button class="btn sm red" id="submit">উত্তরপত্র জমা দিন</button></div>' +
       '<div class="card" id="qbox"></div><div class="card"><div class="small muted">প্রশ্ন নম্বরে চাপ দিয়ে সরাসরি যেতে পারেন:</div><div class="qnav" id="qnav"></div></div></div>';
     var qbox = app.querySelector('#qbox'), qnav = app.querySelector('#qnav');
     function draw() {
+      tickSpent();
       var o = order[cur];
       qbox.innerHTML = '<div class="quiz-q"><div class="muted small">প্রশ্ন ' + bn(cur + 1) + '/' + bn(order.length) + '</div><div class="qtext">' + o.q.q + '</div><div class="opts">' +
         o.opts.map(function (op, k) { return '<button class="opt ' + (ans[cur] === k ? 'sel' : '') + '" data-k="' + k + '"><span class="l">' + U.LETTERS[k] + '</span><span>' + op.t + '</span></button>'; }).join('') +
@@ -295,19 +303,25 @@
       if (finished) return;
       var left = order.length - Object.keys(ans).length;
       if (!force && left && !confirm(bn(left) + 'টি প্রশ্নের উত্তর দেওয়া হয়নি। তবুও উত্তরপত্র জমা দেবেন?')) return;
-      finished = true; clearInterval(tm);
-      var c = 0, w = 0, seen = store.get('bank_seen', {});
+      finished = true; clearInterval(tm); tickSpent();
+      var c = 0, w = 0, items = [];
       order.forEach(function (o, i) {
         if (ans[i] == null) return;
         var ok = o.opts[ans[i]].right;
-        seen[o.q.id] = ok ? 1 : 0;
-        if (ok) c++; else { w++; SRS.addWrong(o.q); }
+        items.push({ q: o.q, ok: ok, pick: o.opts[ans[i]].i, ms: spent[i] || 0 });
+        if (ok) c++; else w++;
       });
-      store.set('bank_seen', seen);
+      var mode = opts.mode || (opts.noHistory ? 'practice' : 'exam');
+      if (window.Track) Track.recordMany(items, mode);
+      else { var seen = store.get('bank_seen', {}); items.forEach(function (x) { seen[x.q.id] = x.ok ? 1 : 0; if (!x.ok) SRS.addWrong(x.q); }); store.set('bank_seen', seen); }
       var score = Math.max(0, c - w * neg), pct = Math.round(score / order.length * 100);
       if (!opts.noHistory) { var h = store.get('exam_history', []); h.push({ t: Date.now(), n: order.length, c: c, w: w, score: +score.toFixed(2), pct: pct }); store.set('exam_history', h.slice(-50)); }
       opts.onDone && opts.onDone({ c: c, w: w, n: order.length, pct: pct });
+      if (window.Track) Track.examDone({ n: order.length, c: c, w: w, pct: pct, mode: mode });
       activity();
+      // সময়ের হিসাব: গড় সময় ও সবচেয়ে বেশি সময় নেওয়া প্রশ্ন
+      var totalMs = spent.reduce(function (a, x) { return a + (x || 0); }, 0), avg = Math.round(totalMs / order.length / 1000);
+      var slow = order.map(function (o, i) { return { i: i, ms: spent[i] || 0 }; }).filter(function (x) { return x.ms > 60000; }).sort(function (a, b) { return b.ms - a.ms; });
       var bySub = {};
       order.forEach(function (o, i) { var s = o.q.subject; bySub[s] = bySub[s] || { c: 0, t: 0 }; bySub[s].t++; if (ans[i] != null && o.opts[ans[i]].right) bySub[s].c++; });
       var R = 60, C = 2 * Math.PI * R;
@@ -318,6 +332,7 @@
         '<p>' + (pct >= 70 ? 'প্রস্তুতি সন্তোষজনক। নিয়মিত মডেল টেস্ট দিয়ে এই মান ধরে রাখুন।' : pct >= 50 ? 'ভিত্তি তৈরি হয়েছে, তবে দুর্বল বিষয়গুলোতে আরও সময় দেওয়া প্রয়োজন।' : 'দুর্বল বিষয়ের পাঠগুলো আবার পড়ুন; ভুল প্রশ্নগুলো পুনরাবৃত্তির তালিকায় যুক্ত হয়েছে।') +
         (weak.length ? ' বিশেষ মনোযোগ দিন: <b>' + weak.map(function (s) { return '<a href="#/prep/' + s.id + '">' + esc(s.name) + '</a>'; }).join(', ') + '</b>।' : '') + '</p>' +
         '<div class="row" style="justify-content:center"><a class="btn" href="' + (opts.againHref || '#/exam') + '" id="again">' + (opts.againLabel || 'আরেকটি মডেল টেস্ট') + '</a><a class="btn ghost" href="#/revise">ভুলগুলো পুনরাবৃত্তি করুন</a></div></div>' +
+        '<div class="card"><h3>সময়ের হিসাব</h3><p class="small" style="margin:0">প্রতি প্রশ্নে গড়ে <b>' + bn(avg) + ' সেকেন্ড</b> লেগেছে' + (slow.length ? '; ' + bn(slow.length) + 'টি প্রশ্নে এক মিনিটের বেশি (প্রশ্ন নম্বর ' + slow.slice(0, 8).map(function (x) { return bn(x.i + 1); }).join(', ') + ')। কঠিন প্রশ্নে আটকে না থেকে পরে ফিরে আসার অভ্যাস করুন।' : '। কোনো প্রশ্নে এক মিনিটের বেশি আটকে থাকেননি — চমৎকার।') + '</p></div>' +
         '<div class="card"><h3>বিষয়ভিত্তিক বিশ্লেষণ</h3>' + Object.keys(bySub).map(function (k) {
           var s = subject(k), p = Math.round(bySub[k].c / bySub[k].t * 100);
           return '<div style="margin:8px 0"><div class="row small"><span>' + esc(s ? s.name : k) + '</span><span class="spacer"></span><b>' + bn(bySub[k].c) + '/' + bn(bySub[k].t) + '</b></div><div class="progress"><i style="width:' + p + '%;' + (p < 50 ? 'background:var(--accent)' : '') + '"></i></div></div>';
@@ -361,7 +376,7 @@
         return '<div class="stat ' + (r ? 'g' : '') + '"><b>' + (r ? bn(r.c) + '/' + bn(r.n) : '—') + '</b><span>' + U.fmtDate(Date.now() - k * 86400000) + '</span></div>';
       }).join('') + '</div></div>';
     app.querySelector('#go').onclick = function () {
-      runExam(app, picked, 0, 600, { title: 'আজকের অনুশীলনী', noHistory: true, againHref: '#/daily', againLabel: 'অনুশীলনীর পাতায় ফিরুন', onDone: function (r) { var L = store.get('daily_log', {}); L[day] = { c: r.c, n: r.n }; store.set('daily_log', L); } });
+      runExam(app, picked, 0, 600, { title: 'আজকের অনুশীলনী', noHistory: true, mode: 'daily', againHref: '#/daily', againLabel: 'অনুশীলনীর পাতায় ফিরুন', onDone: function (r) { var L = store.get('daily_log', {}); L[day] = { c: r.c, n: r.n }; store.set('daily_log', L); } });
     };
   }
 
@@ -416,7 +431,7 @@
       if (g === 0) c.b = 1; else if (g === 2) c.b = Math.min(5, c.b + 1);
       c.due = t + (g === 0 ? 0 : INTERVALS[c.b]);
       if (g === 1) c.due = t + Math.max(1, Math.floor(INTERVALS[c.b] / 2));
-      d[id] = c; SRS.save(d); activity();
+      d[id] = c; SRS.save(d); activity(); if (window.Track) Track.cardReviewed();
     },
     boxes: function () { var d = SRS.data(), b = [0, 0, 0, 0, 0, 0]; Object.keys(d).forEach(function (k) { b[d[k].b]++; }); return b; }
   };

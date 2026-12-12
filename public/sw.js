@@ -5,7 +5,7 @@ var VERSION = 'ck-v5';
 var CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'packs/manifest.js', 'past/index.json',
-  'js/grade.js', 'js/util.js', 'js/packs.js', 'js/qbank.js', 'js/pastparse.js', 'js/jobs.js', 'js/prep.js', 'js/tools.js',
+  'js/grade.js', 'js/util.js', 'js/packs.js', 'data/exams.js', 'js/track.js', 'js/qbank.js', 'js/pastparse.js', 'js/jobs.js', 'js/prep.js', 'js/tools.js',
   'js/bank.js', 'js/past.js', 'js/tricks.js', 'js/app.js'
 ];
 

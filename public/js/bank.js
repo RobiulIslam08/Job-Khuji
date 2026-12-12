@@ -112,8 +112,8 @@
       var o = e.target.closest('.opt'); if (!o || o.disabled) return;
       var k = +o.getAttribute('data-k'), ok = k === q.a;
       card.querySelectorAll('.opt').forEach(function (x, j) { x.disabled = true; if (j === q.a) x.classList.add('right'); });
-      if (!ok) { o.classList.add('wrong'); Prep.SRS.addWrong(q); }
-      setSeen(q.id, ok);
+      if (!ok) o.classList.add('wrong');
+      if (window.Track) Track.record(q, ok, { pick: k, mode: 'bank' }); else { if (!ok) Prep.SRS.addWrong(q); setSeen(q.id, ok); }
       var ex = card.querySelector('.explain');
       if (q.e) { ex.classList.remove('hide'); ex.classList.toggle('bad', !ok); }
     });

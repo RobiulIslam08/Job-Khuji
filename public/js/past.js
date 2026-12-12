@@ -3,16 +3,11 @@
   var esc = U.esc, bn = U.bn, icon = U.icon, store = U.store;
 
   /* ---------- পদভিত্তিক মডেল প্রশ্নপত্র (প্রশ্নব্যাংক থেকে, নির্দিষ্ট বীজে) ---------- */
-  // মানবণ্টন প্রচলিত ধারার আদলে; প্রকৃত পরীক্ষার মানবণ্টন বিজ্ঞপ্তি বা প্রবেশপত্রে দেখে নিন
-  var POSTS = [
-    { id: 'g20', name: 'অফিস সহায়ক, নিরাপত্তা প্রহরী ও সমমান', grade: '১৭–২০', time: 40, dist: { bangla: 12, english: 12, math: 12, bangladesh: 8, international: 6 } },
-    { id: 'typist', name: 'অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক', grade: '১৬', time: 55, dist: { bangla: 15, english: 15, math: 15, bangladesh: 10, international: 5, ict: 10 } },
-    { id: 'accounts', name: 'হিসাব সহকারী, ক্যাশিয়ার ও সমমান', grade: '১৪–১৬', time: 55, dist: { bangla: 15, english: 15, math: 20, bangladesh: 8, international: 7, ict: 5 } },
-    { id: 'health', name: 'স্বাস্থ্য সহকারী, পরিবার কল্যাণ সহকারী ও সমমান', grade: '১৬', time: 55, dist: { bangla: 15, english: 15, math: 10, bangladesh: 10, international: 5, science: 15 } },
-    { id: 'teacher', name: 'সরকারি প্রাথমিক বিদ্যালয়ের সহকারী শিক্ষক', grade: '১৩', time: 60, dist: { bangla: 20, english: 20, math: 20, bangladesh: 10, international: 5, science: 5 } },
-    { id: 'operator', name: 'কম্পিউটার অপারেটর ও ডাটা এন্ট্রি অপারেটর', grade: '১৩–১৬', time: 60, dist: { bangla: 15, english: 15, math: 15, bangladesh: 5, international: 5, ict: 25 } },
-    { id: 'g10', name: 'উপ-সহকারী কর্মকর্তা, পরিদর্শক ও ১০ম গ্রেডের সমমান পদ', grade: '১০', time: 70, dist: { bangla: 15, english: 20, math: 15, mental: 10, bangladesh: 15, international: 10, ict: 5, science: 10 } }
-  ];
+  // পদ ও মানবণ্টন আসে data/exams.js থেকে (উৎস ও যাচাইয়ের তারিখসহ); প্রকৃত মানবণ্টন বিজ্ঞপ্তিতে দেখে নিন।
+  // ডিপ্লোমার পদ (টেকনিক্যাল অংশ) প্যাক তৈরি হলে যুক্ত হবে।
+  var POSTS = (window.EXAMS ? EXAMS.list : []).filter(function (e) { return e.model && !e.techs; }).map(function (e) {
+    return { id: e.id, name: e.name, grade: e.grade, time: e.model.time, neg: e.model.neg, dist: e.model.dist, status: e.status, checked: e.checked };
+  });
   var SETS = 10;
   var perms = {};
   function post(pid) { return POSTS.find(function (p) { return p.id === pid; }); }
@@ -35,7 +30,7 @@
       var a = perm(pid, sid), n = p.dist[sid];
       for (var i = 0; i < n; i++) qs.push(a[((k - 1) * n + i) % a.length]);
     });
-    return { id: 'm-' + pid + '-' + k, model: true, title: p.name + ' — মডেল প্রশ্নপত্র, সেট ' + bn(k), post: p.name, grade: p.grade, time: p.time, dist: p.dist, items: qs, pid: pid, set: k };
+    return { id: 'm-' + pid + '-' + k, model: true, title: p.name + ' — মডেল প্রশ্নপত্র, সেট ' + bn(k), post: p.name, grade: p.grade, time: p.time, neg: p.neg, dist: p.dist, items: qs, pid: pid, set: k };
   }
   // মডেল প্রশ্নপত্রের id (m-<পদ>-<সেট>) থেকে যেসব বিষয়ের প্যাক লাগবে
   function paperSubjects(id) { var m = /^m-(.+)-(\d+)$/.exec(id || ''), p = m && post(m[1]); return p ? Object.keys(p.dist) : []; }
@@ -248,7 +243,7 @@
         '<dt>প্রশ্ন ও সময়</dt><dd>' + bn(items.length) + 'টি প্রশ্ন · ' + bn(p.time || items.length) + ' মিনিট</dd>' +
         (p.dist ? '<dt>মানবণ্টন</dt><dd>' + distText(p.dist) + '</dd>' : '') +
         (p.source ? '<dt>উৎস</dt><dd>' + linkify(p.source) + '</dd>' : '') + '</dl>' +
-        '<div class="row no-print" style="margin-top:14px"><select class="input" id="neg" style="width:auto" aria-label="নেতিবাচক নম্বর"><option value="0.25">প্রতি ভুলে ০.২৫ কর্তন</option><option value="0">কর্তন নেই</option><option value="0.5">প্রতি ভুলে ০.৫০ কর্তন</option></select>' +
+        '<div class="row no-print" style="margin-top:14px"><select class="input" id="neg" style="width:auto" aria-label="নেতিবাচক নম্বর">' + [['0.25', 'প্রতি ভুলে ০.২৫ কর্তন'], ['0', 'কর্তন নেই'], ['0.5', 'প্রতি ভুলে ০.৫০ কর্তন']].map(function (o) { return '<option value="' + o[0] + '"' + (String(p.neg != null ? p.neg : 0.25) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
         '<button class="btn" id="start">' + icon('test') + 'পরীক্ষা শুরু করুন</button>' +
         '<a class="btn ghost" href="#/past/view/' + encodeURIComponent(p.id) + (show ? '' : '?ans=1') + '">' + (show ? 'উত্তর লুকান' : 'উত্তরসহ দেখুন') + '</a>' +
         '<button class="btn ghost" id="print">মুদ্রণ</button></div></div>' +

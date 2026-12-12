@@ -205,6 +205,8 @@
     });
   }
 
+  // পুরোনো অগ্রগতি নতুন হিসাবে (একবারই চলে)
+  try { if (window.Track) Track.migrate(); } catch (e) { console.warn('অগ্রগতি স্থানান্তর ব্যর্থ', e); }
   window.addEventListener('hashchange', route);
   route();
   Jobs.updateDot();
