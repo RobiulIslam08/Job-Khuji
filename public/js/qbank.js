@@ -70,7 +70,7 @@
         var cand = (extra || []).concat([A + step, A - step, A + 2 * step, A * 2, A - 2 * step, A + 3 * step, A / 2]);
         var w = [];
         T.shuffle(cand.slice(0, (extra || []).length)).concat(T.shuffle(cand.slice((extra || []).length))).forEach(function (v) {
-          if (!isFinite(v) || v < 0 || round(v) === round(A)) return;
+          if (!isFinite(v) || (v < 0 && A >= 0) || round(v) === round(A)) return; // ঋণাত্মক উত্তরে ঋণাত্মক ভুল বিকল্পও চলে
           if (Number.isInteger(A) && !Number.isInteger(round(v))) return;
           var s = fmt(v);
           if (w.indexOf(s) === -1) w.push(s);
