@@ -607,7 +607,7 @@
   window.Prep = {
     renderHome: renderHome, renderSubject: renderSubject, renderLesson: renderLesson, renderExam: renderExam, renderDaily: renderDaily,
     renderRevise: renderRevise, renderTyping: renderTyping, subjectOf: subjectOf, allCards: allCards, subjects: subjects, subject: subject, SRS: SRS, streak: streak, done: done, allQuestions: allQuestions,
-    runExam: runExam, bankSize: bankSize, activity: activity, PRESETS: PRESETS,
+    runExam: runExam, bankSize: bankSize, activity: activity, PRESETS: PRESETS, Quiz: Quiz, setBest: setBest, markDone: markDone, best: best,
     studyMethod: studyMethod, searchLessons: searchLessons, glyph: glyph, nextLesson: nextLesson, fontStep: fontStep, findLesson: findLesson
   };
 })();

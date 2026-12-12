@@ -31,22 +31,39 @@
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === name); });
   }
 
-  var TITLES = { home: '', jobs: 'নিয়োগ বিজ্ঞপ্তি', job: 'বিজ্ঞপ্তির বিস্তারিত', saved: 'সংরক্ষিত বিজ্ঞপ্তি', updates: 'নোটিশ, প্রবেশপত্র ও ফলাফল', prep: 'প্রস্তুতি', learn: 'পাঠ', exam: 'মডেল টেস্ট', daily: 'আজকের অনুশীলনী', revise: 'পুনরাবৃত্তি', typing: 'টাইপিং পরীক্ষা', services: 'সেবাসমূহ', guide: 'আবেদন নির্দেশিকা', photo: 'ছবি ও স্বাক্ষর', age: 'বয়স হিসাব', portals: 'নিয়োগ-পোর্টাল', plan: 'পড়ার পরিকল্পনা', settings: 'সেটিংস', search: 'অনুসন্ধান', about: 'পরিচিতি', bank: 'প্রশ্নব্যাংক', past: 'বিগত ও মডেল প্রশ্নপত্র', tricks: 'মনে রাখার কৌশল' };
-  var NAV = { job: 'jobs', learn: 'prep', revise: 'prep', tricks: 'prep', daily: 'exam', typing: 'services', guide: 'services', photo: 'services', age: 'services', portals: 'services', plan: 'services', settings: 'services', saved: 'services', search: 'services' };
+  var TITLES = { learn: 'শিখুন', practice: 'অনুশীলন', review: 'রিভিশন', me: 'আমার যাত্রা', career: 'চাকরি', path: 'আমার শেখার পথ', start: 'লক্ষ্য বাছাই', map: 'দক্ষতা মানচিত্র', checkpoint: 'চেকপয়েন্ট', exams: 'পরীক্ষার কাঠামো', home: '', jobs: 'নিয়োগ বিজ্ঞপ্তি', job: 'বিজ্ঞপ্তির বিস্তারিত', saved: 'সংরক্ষিত বিজ্ঞপ্তি', updates: 'নোটিশ, প্রবেশপত্র ও ফলাফল', prep: 'শিখুন', exam: 'মডেল টেস্ট', daily: 'আজকের অনুশীলনী', revise: 'পুনরাবৃত্তি', typing: 'টাইপিং পরীক্ষা', services: 'সেবাসমূহ', guide: 'আবেদন নির্দেশিকা', photo: 'ছবি ও স্বাক্ষর', age: 'বয়স হিসাব', portals: 'নিয়োগ-পোর্টাল', plan: 'আমার শেখার পথ', settings: 'সেটিংস', search: 'অনুসন্ধান', about: 'পরিচিতি', bank: 'প্রশ্নব্যাংক', past: 'বিগত ও মডেল প্রশ্নপত্র', tricks: 'মনে রাখার কৌশল' };
+  // নিচের ট্যাব-বারের কোন ট্যাব সক্রিয় থাকবে
+  var NAV = {
+    learn: 'learn', prep: 'learn', path: 'learn', start: 'learn', map: 'learn', exams: 'learn', plan: 'learn', search: 'learn',
+    practice: 'practice', bank: 'practice', exam: 'practice', past: 'practice', daily: 'practice', typing: 'practice', checkpoint: 'practice', written: 'practice', viva: 'practice', games: 'practice',
+    review: 'review', revise: 'review', mistakes: 'review', notes: 'review', tricks: 'review', lastminute: 'review', sheets: 'review',
+    career: 'career', jobs: 'career', job: 'career', saved: 'career', updates: 'career', services: 'career', guide: 'career', photo: 'career', age: 'career', portals: 'career',
+    me: 'me', settings: 'me', about: 'me', offline: 'me'
+  };
 
   function route() {
     var r = parse(), p = r.path, nav = p[0] || 'home';
     routeSeq++;
     setActive(NAV[nav] || nav);
+    paintHeader();
     window.scrollTo(0, 0);
     switch (nav) {
-      case 'home': home(); break;
+      case 'home': Hubs.home(app); break;
+      case 'practice': Hubs.practice(app); break;
+      case 'review': Hubs.review(app); break;
+      case 'me': Hubs.me(app); break;
+      case 'career': Hubs.career(app); break;
+      case 'path': case 'plan': Path.render(app); break;
+      case 'start': Path.onboard(app, false); break;
+      case 'map': Hubs.map(app); break;
+      case 'exams': Path.examInfo(app, p[1]); break;
+      case 'checkpoint': need(Path.checkpointSubjects(+p[1]), function () { Path.checkpoint(app, p[1]); }); break;
       case 'jobs': Jobs.renderList(app, r.q); break;
       case 'job': Jobs.renderDetail(app, p[1]); break;
       case 'saved': Jobs.renderSaved(app); break;
       case 'updates': Tools.renderUpdates(app, r.q); break;
-      case 'prep': p[1] ? Prep.renderSubject(app, p[1]) : Prep.renderHome(app); break;
-      case 'learn': need([Packs.lessonSubject(p[1])].filter(Boolean), function () { Prep.renderLesson(app, p[1]); }); break;
+      case 'prep': p[1] ? Hubs.subject(app, p[1], r.q) : Hubs.learn(app, r.q); break;
+      case 'learn': p[1] ? need([Packs.lessonSubject(p[1])].filter(Boolean), function () { Reader.render(app, p[1]); }) : Hubs.learn(app, r.q); break;
       case 'exam': Prep.renderExam(app, r.q); break;
       case 'daily': need(allIds(), function () { Prep.renderDaily(app); }); break;
       case 'revise': need(r.q.s ? [r.q.s] : dueSubjects(), function () { Prep.renderRevise(app, r.q); }, 'tricks'); break;
@@ -59,11 +76,10 @@
       case 'photo': Tools.renderPhoto(app); break;
       case 'age': Tools.renderAge(app); break;
       case 'portals': Tools.renderPortals(app); break;
-      case 'plan': Tools.renderPlan(app); break;
       case 'settings': Tools.renderSettings(app); break;
       case 'search': need(allIds(), function () { Tools.renderSearch(app, r.q); }, 'tricks'); break;
       case 'about': about(); break;
-      default: home();
+      default: Hubs.home(app);
     }
     fixTitle();
   }
@@ -75,77 +91,21 @@
     document.title = (t ? t + ' — ' : '') + 'চাকরি খুঁজি | ১০–২০ গ্রেডের সরকারি চাকরি ও প্রস্তুতি';
   }
 
-  /* ---------- প্রথম পাতা ---------- */
-  function home() {
-    var ss = Prep.subjects(), nl = Prep.nextLesson();
-    app.innerHTML =
-      '<section class="hero"><div class="sun" aria-hidden="true"></div>' +
-      '<h1>১০ থেকে ২০ গ্রেডের সরকারি চাকরি: বিজ্ঞপ্তি থেকে নিয়োগ পর্যন্ত এক ঠিকানায়</h1>' +
-      '<p>নতুন বিজ্ঞপ্তি, পরীক্ষার সময়সূচি, প্রবেশপত্র ও ফলাফল প্রকাশিত হলেই স্বয়ংক্রিয়ভাবে এখানে যুক্ত হয়। সঙ্গে রয়েছে বই ছাড়াই পূর্ণাঙ্গ প্রস্তুতি — পাঠ, চিত্র, দৃষ্টান্ত, অনুশীলনী, মডেল টেস্ট ও বিজ্ঞানসম্মত পুনরাবৃত্তি।</p>' +
-      '<form class="search" id="hs"><input type="search" id="hq" placeholder="পদের নাম লিখুন, যেমন: অফিস সহায়ক" aria-label="বিজ্ঞপ্তি খুঁজুন"><button class="btn">' + icon('search') + '<span>খুঁজুন</span></button></form></section>' +
-      '<div class="stats" id="hstats">' + ['g', 'y', 'r', 'b'].map(function (c) { return '<div class="stat ' + c + '"><b class="skeleton" style="height:28px;width:60%">&nbsp;</b><span>&nbsp;</span></div>'; }).join('') + '</div>' +
-      '<div id="reminders"></div>' +
-      '<div class="grid cols-q" style="margin-top:14px">' +
-      quick('#/updates', 'mega', 'নোটিশ ও ফলাফল', 'সময়সূচি, প্রবেশপত্র, ফলাফল') +
-      quick('#/guide', 'check', 'আবেদনের নিয়ম', 'ফরম থেকে SMS-এ ফি জমা') +
-      quick('#/photo', 'image', 'ছবি ও স্বাক্ষর', 'ঠিক মাপে তৈরি করুন') +
-      quick('#/age', 'calc', 'বয়স হিসাব', 'যোগ্যতা যাচাই') +
-      '</div>' +
-      '<div class="section-title"><h2>সর্বশেষ নিয়োগ বিজ্ঞপ্তি</h2><a href="#/jobs">সব দেখুন</a></div><div id="latest">' + Jobs.skeleton(3) + '</div>' +
-      '<div id="closingWrap"></div>' +
-      '<div class="section-title"><h2>পরীক্ষা ও ফলাফলের সাম্প্রতিক ঘোষণা</h2><a href="#/updates">সব দেখুন</a></div><div id="hnotices">' + Jobs.skeleton(2) + '</div>' +
-      '<div class="section-title"><h2>প্রস্তুতি</h2><a href="#/prep">সব বিষয়</a></div>' +
-      (nl ? '<a class="card tool-card" href="#/learn/' + nl.l.id + '" style="margin-bottom:12px"><span class="ic">' + icon('book') + '</span><span><b>পরের পাঠ: ' + esc(nl.l.title) + '</b><span>' + esc(nl.s.name) + '</span></span></a>' : '') +
-      '<div class="grid cols-4">' + ss.map(function (s) {
-        return '<a class="card subject-card" href="#/prep/' + s.id + '"><div class="row">' + Prep.glyph(s, true) + '<div><b>' + esc(s.name) + '</b><div class="muted small">' + bn(s.lessons.length) + 'টি পাঠ · ' + bn(Prep.bankSize(s.id)) + 'টি প্রশ্ন</div></div></div></a>';
-      }).join('') + '</div>' +
-      '<div class="grid cols-3" style="margin-top:14px">' +
-      quick('#/bank', 'grid', 'প্রশ্নব্যাংক', 'প্রতিটি বিষয়ে ১০০০টি গুরুত্বপূর্ণ প্রশ্ন') +
-      quick('#/tricks', 'brain', 'মনে রাখার কৌশল', 'বিশ্বখ্যাত শিক্ষকদের পরীক্ষিত পদ্ধতি ও বিষয়ভিত্তিক স্মরণসূত্র') +
-      quick('#/past', 'pdf', 'বিগত ও মডেল প্রশ্নপত্র', 'পদভিত্তিক পূর্ণ প্রশ্নপত্রে অনুশীলন') +
-      quick('#/daily', 'cal', 'আজকের অনুশীলনী', 'প্রতিদিন নতুন ১৫টি প্রশ্ন') +
-      quick('#/exam', 'test', 'মডেল টেস্ট', 'পদভিত্তিক পূর্ণ পরীক্ষা') +
-      quick('#/revise', 'cards', 'আজকের পুনরাবৃত্তি (' + bn(Prep.SRS.dueCount()) + ')', 'ভুলে যাওয়ার আগেই ঝালিয়ে নিন') +
-      '</div>' + trickOfDay() + '<div id="installBox"></div>';
-    app.querySelector('#hs').onsubmit = function (e) { e.preventDefault(); location.hash = '#/jobs?q=' + encodeURIComponent(app.querySelector('#hq').value.trim()); };
-
-    var rem = Jobs.savedReminders();
-    if (rem.length) app.querySelector('#reminders').innerHTML = '<div class="notice-strip" style="margin-top:14px">' + icon('bell') + '<div><b>সময় ঘনিয়ে এসেছে:</b> আপনার সংরক্ষিত ' + rem.map(function (j) { return '<a href="#/job/' + j.id + '">' + esc(j.titleBn) + '</a> (' + U.fmtDate(j.deadline) + ')'; }).join(', ') + ' — আবেদনের শেষ সময় নিকটবর্তী।</div></div>';
-
-    Jobs.load().then(function (d) {
-      if (!app.querySelector('#hstats')) return;
-      var s = Jobs.summary(d);
-      app.querySelector('#hstats').innerHTML =
-        '<a class="stat g" href="#/jobs"><b>' + bn(s.total) + '</b><span>চলমান বিজ্ঞপ্তি (১০–২০ গ্রেড)</span></a>' +
-        '<a class="stat y" href="#/jobs"><b>' + bn(s.vacancies) + '+</b><span>মোট শূন্যপদ</span></a>' +
-        '<a class="stat r" href="#/jobs?status=closing"><b>' + bn(s.closing) + '</b><span>তিন দিনের মধ্যে শেষ</span></a>' +
-        '<a class="stat b" href="#/jobs?new=1"><b>' + bn(s.fresh) + '</b><span>গত তিন দিনে নতুন</span></a>';
-      var latest = app.querySelector('#latest');
-      latest.innerHTML = s.latest.map(function (j) { return Jobs.card(j); }).join('') || '<div class="empty card">এই মুহূর্তে কোনো বিজ্ঞপ্তি নেই</div>';
-      Jobs.bindCards(latest, s.latest);
-      if (s.closingList.length) {
-        var cw = app.querySelector('#closingWrap');
-        cw.innerHTML = '<div class="section-title"><h2>আবেদনের সময় শেষ হচ্ছে</h2><a href="#/jobs?status=closing">সব দেখুন</a></div><div id="cl">' + s.closingList.map(function (j) { return Jobs.card(j); }).join('') + '</div>';
-        Jobs.bindCards(cw.querySelector('#cl'), s.closingList);
-      }
-    }).catch(function () {
-      var l = app.querySelector('#latest'); if (l) l.innerHTML = '<div class="empty card">বিজ্ঞপ্তি আনা যায়নি; ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>';
-    });
-    Tools.loadUpdates().then(function (d) {
-      var el = app.querySelector('#hnotices'); if (!el) return;
-      var list = d.notices.filter(function (n) { return n.kind !== 'circular'; }).slice(0, 5);
-      el.innerHTML = list.map(Tools.noticeItem).join('') || '<div class="empty card">সাম্প্রতিক কোনো ঘোষণা নেই।</div>';
-    }).catch(function () { var el = app.querySelector('#hnotices'); if (el) el.innerHTML = ''; });
-    showInstall();
+  /* ---------- হেডার: স্ট্রিক, লেভেল, রিভিশনের সংখ্যা ---------- */
+  function paintHeader() {
+    if (!window.Track) return;
+    var st = Prep.streak(), lv = Track.level(), pill = document.getElementById('streakPill'), av = document.getElementById('avatar');
+    if (pill) { pill.classList.toggle('off', !st); pill.querySelector('span').textContent = bn(st); pill.title = bn(st) + ' দিনের টানা পড়া'; }
+    if (av) {
+      var r = 18, C = 2 * Math.PI * r;
+      av.innerHTML = '<svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="21" cy="21" r="' + r + '" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + (C * lv.pct / 100) + ' ' + C + '" transform="rotate(-90 21 21)"/></svg><b>' + bn(lv.n) + '</b>';
+      av.title = 'লেভেল ' + bn(lv.n) + ' (' + lv.name + ') · ' + bn(lv.xp) + ' XP — আমার যাত্রা';
+    }
+    var due = Prep.SRS.dueCount(), rv = document.querySelector('.bottomnav [data-nav="review"]');
+    if (rv) { var nb = rv.querySelector('.nb'); if (due) { if (!nb) { nb = document.createElement('span'); nb.className = 'nb'; rv.appendChild(nb); } nb.textContent = due > 99 ? '৯৯+' : bn(due); } else if (nb) nb.remove(); }
   }
-  function trickOfDay() {
-    var x = window.Tricks && Tricks.ofTheDay();
-    if (!x) return '';
-    return '<div class="card" style="margin-top:14px"><div class="row" style="align-items:flex-start"><span class="glyph sm" style="background:var(--purple)">' + icon('brain') + '</span>' +
-      '<div style="flex:1;min-width:0"><div class="muted small">আজকের মনে রাখার কৌশল</div><b>' + esc(x.t) + '</b>' + (x.q ? '<div class="small" style="margin-top:4px">নিজেকে প্রশ্ন করুন: ' + esc(x.q[0]) + '</div>' : '') + '</div>' +
-      '<a class="btn sm soft" href="' + x.href + '">পড়ুন</a></div></div>';
-  }
-  function quick(h, ic, t, d) { return '<a class="card tool-card" href="' + h + '"><span class="ic">' + icon(ic) + '</span><span><b>' + t + '</b><span>' + d + '</span></span></a>'; }
+  var paintT = null;
+  window.addEventListener('track:change', function () { clearTimeout(paintT); paintT = setTimeout(paintHeader, 120); });
 
   /* ---------- পরিচিতি ---------- */
   function about() {
@@ -190,6 +150,7 @@
   document.addEventListener('jobs:new', function (e) { U.toast(bn(e.detail.length) + 'টি নতুন নিয়োগ বিজ্ঞপ্তি প্রকাশিত হয়েছে'); });
 
   var deferredPrompt = null;
+  window.App = { showInstall: function () { showInstall(); }, route: route };
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; showInstall(); });
   function showInstall() {
     var box = document.getElementById('installBox');

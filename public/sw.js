@@ -1,12 +1,12 @@
 /* সার্ভিস ওয়ার্কার: অফলাইনে পড়া ও দ্রুত লোড */
-var VERSION = 'ck-v5';
+var VERSION = 'ck-v6';
 // মূল ফাইল আগেই ক্যাশে; বিষয়ের প্যাক (packs/…) প্রথমবার খোলার সময় ক্যাশে জমে,
 // আর “অফলাইন প্যাক” পাতা থেকে নামালে একসঙ্গে জমা হয়।
 var CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'packs/manifest.js', 'past/index.json',
-  'js/grade.js', 'js/util.js', 'js/packs.js', 'data/exams.js', 'js/track.js', 'js/qbank.js', 'js/pastparse.js', 'js/jobs.js', 'js/prep.js', 'js/tools.js',
-  'js/bank.js', 'js/past.js', 'js/tricks.js', 'js/app.js'
+  'js/grade.js', 'js/util.js', 'js/ui.js', 'js/packs.js', 'data/exams.js', 'js/track.js', 'js/qbank.js', 'js/pastparse.js', 'js/jobs.js', 'js/prep.js', 'js/tools.js',
+  'js/bank.js', 'js/past.js', 'js/tricks.js', 'js/hubs.js', 'js/path.js', 'js/reader.js', 'js/app.js'
 ];
 
 self.addEventListener('install', function (e) {
