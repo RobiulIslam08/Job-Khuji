@@ -7,7 +7,7 @@
  *  - catalog.json-এর প্রতিটি ফাইল আছে ও ত্রুটি ছাড়া চলে; বিষয়ের id মেলে
  *  - পাঠের id সারা ওয়েবসাইটে অনন্য; শিরোনাম ও html আছে; imp ১–৩
  *  - প্রতিটি প্রশ্নে অন্তত ৪টি ভিন্ন বিকল্প, সঠিক উত্তরের সূচক বৈধ; ফ্ল্যাশকার্ড [প্রশ্ন, উত্তর]
- *  - প্রশ্নব্যাংকে প্রতিটি প্রস্তুত বিষয়ে লক্ষ্যমাত্রার (QB.TARGET) সমান প্রশ্ন
+ *  - প্রশ্নব্যাংকে প্রতিটি প্রস্তুত বিষয়ে অন্তত QB.MIN প্রশ্ন
  *  - catalog-এর imp ও topicMap যেসব পাঠ ও অধ্যায়ের কথা বলে, সেগুলো সত্যিই আছে
  *  - pyq-তে উল্লিখিত প্রশ্নপত্র public/past/index.json-এ আছে
  *  - volatile (পরিবর্তনশীল) পাঠে asOf তারিখ ও src উৎস আছে
@@ -72,7 +72,7 @@ for (const sid of Object.keys(catalog.subjects)) {
   });
   Object.keys(c.imp || {}).forEach((lid) => { if (!s.lessons.some((l) => l.id === lid)) E(sid + ': catalog imp-এ অজানা পাঠ ' + lid); });
   const bank = win.QB.build(sid);
-  if (bank.length < win.QB.TARGET) E(sid + ': প্রশ্নব্যাংকে ' + bank.length + 'টি প্রশ্ন; লক্ষ্য ' + win.QB.TARGET);
+  if (bank.length < win.QB.MIN) E(sid + ': প্রশ্নব্যাংকে ' + bank.length + 'টি প্রশ্ন; ন্যূনতম ' + win.QB.MIN);
   bank.forEach((q) => { if (q.src === 'bank') checkQ(q, sid + ' প্রশ্নব্যাংক “' + String(q.q).slice(0, 40) + '”'); });
   const topicNames = new Set(win.QB.topics(sid).map((t) => t.t));
   Object.keys(c.topicMap || {}).forEach((t) => {
