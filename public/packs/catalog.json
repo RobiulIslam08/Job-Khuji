@@ -11,16 +11,15 @@
   ],
   "subjects": {
     "bangla": {
-      "files": ["general/bangla/lessons.js", "general/bangla/lessons2.js", "general/bangla/qbank.js", "general/bangla/tricks.js"],
-      "imp": { "bn-borno": 2, "bn-sondhi": 3, "bn-somas": 3, "bn-karok": 2, "bn-banan": 3, "bn-shobdo": 3, "bn-bagdhara": 3, "bn-sahitto": 3, "bn-shobdo-utso": 2, "bn-upsorgo": 2, "bn-pod": 2, "bn-bakko": 2, "bn-upadhi": 3 },
-      "topicMap": { "সমার্থক শব্দ": "bn-shobdo", "বিপরীত শব্দ": "bn-shobdo", "এক কথায় প্রকাশ": "bn-shobdo", "বাগধারা": "bn-bagdhara", "লেখক ও গ্রন্থ": "bn-sahitto", "শুদ্ধ বানান": "bn-banan", "সন্ধি": "bn-sondhi", "সমাস": "bn-somas", "শব্দের উৎস": "bn-shobdo-utso", "লিঙ্গ": "bn-pod", "উপাধি ও ছদ্মনাম": "bn-upadhi", "পত্রপত্রিকা": "bn-sahitto" },
-      "planned": [
-        ["ধ্বনি-পরিবর্তন: অপিনিহিতি, অভিশ্রুতি, স্বরসংগতি", 2], ["ণত্ব ও ষত্ব বিধান", 3], ["ক্রিয়া, কাল ও ধাতু", 2], ["বাচ্য ও উক্তি", 2],
-        ["প্রবাদ-প্রবচন", 3], ["পারিভাষিক শব্দ", 3], ["সমোচ্চারিত শব্দ ও শব্দজোড়", 2], ["প্রমিত বানানরীতি (বাংলা একাডেমি)", 3],
-        ["চর্যাপদ ও প্রাচীন যুগ", 3], ["মধ্যযুগ: শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য ও বৈষ্ণব পদাবলি", 3], ["মধ্যযুগ: অনুবাদ সাহিত্য, প্রণয়োপাখ্যান ও আরাকান রাজসভা", 2], ["পুঁথি সাহিত্য ও লোকসাহিত্য", 2],
-        ["আধুনিক যুগ: বিদ্যাসাগর, মধুসূদন ও বঙ্কিমচন্দ্র", 3], ["রবীন্দ্রনাথ ঠাকুর", 3], ["কাজী নজরুল ইসলাম", 3], ["মীর মশাররফ, শরৎচন্দ্র ও বেগম রোকেয়া", 2],
-        ["জসীমউদ্‌দীন, জীবনানন্দ দাশ ও ফররুখ আহমদ", 2], ["বাংলাদেশের সাহিত্য: শামসুর রাহমান থেকে হুমায়ূন আহমেদ", 2], ["সাময়িকপত্র ও ছদ্মনাম", 2], ["ভাষা আন্দোলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য", 3]
-      ]
+      "files": ["general/bangla/lessons.js", "general/bangla/lessons2.js", "general/bangla/lessons3.js", "general/bangla/lessons4.js", "general/bangla/qbank.js", "general/bangla/qbank2.js", "general/bangla/tricks.js"],
+      "imp": { "bn-borno": 2, "bn-sondhi": 3, "bn-somas": 3, "bn-karok": 2, "bn-banan": 3, "bn-shobdo": 3, "bn-bagdhara": 3, "bn-sahitto": 3, "bn-shobdo-utso": 2, "bn-upsorgo": 2, "bn-pod": 2, "bn-bakko": 2, "bn-upadhi": 3,
+        "bn-dhoni-poriborton": 2, "bn-notto-sotto": 3, "bn-kriya": 2, "bn-bachyo-ukti": 2, "bn-probad": 3, "bn-paribhashik": 3, "bn-somoccharito": 2, "bn-promito": 3,
+        "bn-charja": 3, "bn-modhyojug1": 3, "bn-modhyojug2": 2, "bn-puthi": 2, "bn-adhunik1": 3, "bn-rabindranath": 3, "bn-nazrul": 3, "bn-mosharraf-sarat-rokeya": 2,
+        "bn-jasim-jibanananda": 2, "bn-bd-sahitto": 2, "bn-patrika": 2, "bn-bhasha-muktijuddho": 3 },
+      "topicMap": { "সমার্থক শব্দ": "bn-shobdo", "বিপরীত শব্দ": "bn-shobdo", "এক কথায় প্রকাশ": "bn-shobdo", "বাগধারা": "bn-bagdhara", "লেখক ও গ্রন্থ": "bn-sahitto", "শুদ্ধ বানান": "bn-banan", "সন্ধি": "bn-sondhi", "সমাস": "bn-somas", "শব্দের উৎস": "bn-shobdo-utso", "লিঙ্গ": "bn-pod", "উপাধি ও ছদ্মনাম": "bn-upadhi", "পত্রপত্রিকা": "bn-patrika", "বিবিধ তথ্য": "bn-sahitto",
+        "ধ্বনি পরিবর্তন": "bn-dhoni-poriborton", "ণত্ব-ষত্ব": "bn-notto-sotto", "ক্রিয়ার কাল": "bn-kriya", "বাচ্য ও উক্তি": "bn-bachyo-ukti", "প্রবাদ-প্রবচন": "bn-probad", "পারিভাষিক শব্দ": "bn-paribhashik", "সমোচ্চারিত শব্দ": "bn-somoccharito", "প্রমিত বানান": "bn-promito",
+        "চর্যাপদ ও প্রাচীন যুগ": "bn-charja", "মধ্যযুগের সাহিত্যধারা": "bn-modhyojug1", "রবীন্দ্র-সাহিত্য": "bn-rabindranath", "নজরুল-সাহিত্য": "bn-nazrul", "গ্রন্থের ধরন": "bn-sahitto", "গ্রন্থ ও চরিত্র": "bn-bd-sahitto", "সাহিত্যিকের জন্মস্থান": "bn-adhunik1", "সাহিত্যের সাল-তারিখ": "bn-sahitto", "ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য": "bn-bhasha-muktijuddho" },
+      "planned": []
     },
     "english": {
       "files": ["general/english/lessons.js", "general/english/lessons2.js", "general/english/qbank.js", "general/english/tricks.js"],
