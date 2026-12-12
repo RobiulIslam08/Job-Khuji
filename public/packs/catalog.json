@@ -32,13 +32,12 @@
       "planned": []
     },
     "math": {
-      "files": ["general/math/lessons.js", "general/math/lessons2.js", "general/math/qbank.js", "general/math/tricks.js"],
-      "imp": { "m-number": 3, "m-percent": 3, "m-profit": 3, "m-interest": 3, "m-ratio": 3, "m-work": 2, "m-speed": 2, "m-algebra": 2, "m-geometry": 2, "m-simplify": 3, "m-equation": 2, "m-set-stat": 2, "m-partner": 1 },
-      "topicMap": { "শতকরা": "m-percent", "মুনাফা": "m-interest", "অনুপাত ও গড়": "m-ratio", "ধারা ও সংখ্যা": "m-number", "ল.সা.গু ও গ.সা.গু": "m-number", "কাজ ও সময়": "m-work", "গতি ও দূরত্ব": "m-speed", "বীজগণিত": "m-algebra", "বর্গ, ঘন ও মূল": "m-simplify", "জ্যামিতি": "m-geometry", "পরিমিতি": "m-geometry", "সরল": "m-simplify" },
-      "planned": [
-        ["ঐকিক নিয়ম", 2], ["সূচক", 2], ["সমান্তর ও গুণোত্তর ধারা", 3], ["বিন্যাস, সমাবেশ ও সম্ভাবনা", 2], ["অসমতা", 1],
-        ["ত্রিকোণমিতি: উচ্চতা ও দূরত্ব", 2], ["পরিমিতি: ত্রিভুজ ও চতুর্ভুজ", 3], ["পরিমিতি: বৃত্ত", 2], ["পরিমিতি: ঘনবস্তু", 2], ["মুখে মুখে হিসাবের শর্টকাট", 3]
-      ]
+      "files": ["general/math/lessons.js", "general/math/lessons2.js", "general/math/lessons3.js", "general/math/lessons4.js", "general/math/qbank.js", "general/math/qbank2.js", "general/math/tricks.js"],
+      "imp": { "m-number": 3, "m-percent": 3, "m-profit": 3, "m-interest": 3, "m-ratio": 3, "m-work": 2, "m-speed": 2, "m-algebra": 2, "m-geometry": 2, "m-simplify": 3, "m-equation": 2, "m-set-stat": 2, "m-partner": 1, "m-unitary": 2, "m-indices": 2, "m-progression": 3, "m-pnc-prob": 2, "m-inequality": 1, "m-trig": 2, "m-mens-2d": 3, "m-circle": 2, "m-solid": 2, "m-mental-math": 3 },
+      "topicMap": { "শতকরা": "m-percent", "মুনাফা": "m-interest", "অনুপাত ও গড়": "m-ratio", "ধারা ও সংখ্যা": "m-number", "ল.সা.গু ও গ.সা.গু": "m-number", "কাজ ও সময়": "m-work", "গতি ও দূরত্ব": "m-speed", "বীজগণিত": "m-algebra", "বর্গ, ঘন ও মূল": "m-simplify", "জ্যামিতি": "m-geometry", "পরিমিতি": "m-geometry", "সরল": "m-simplify",
+        "ঐকিক নিয়ম": "m-unitary", "সূচক": "m-indices", "সমান্তর ও গুণোত্তর ধারা": "m-progression", "বিন্যাস ও সমাবেশ": "m-pnc-prob", "সম্ভাবনা": "m-pnc-prob", "অসমতা": "m-inequality", "ত্রিকোণমিতি": "m-trig",
+        "পরিমিতি: ত্রিভুজ ও চতুর্ভুজ": "m-mens-2d", "পরিমিতি: বৃত্ত": "m-circle", "পরিমিতি: ঘনবস্তু": "m-solid", "মুখে মুখে হিসাব": "m-mental-math", "সমীকরণ": "m-equation", "সেট": "m-set-stat", "লগারিদম": "m-set-stat", "পরিসংখ্যান": "m-set-stat", "অংশীদারি ও মিশ্রণ": "m-partner" },
+      "planned": []
     },
     "mental": {
       "files": ["general/mental/lessons.js", "general/mental/qbank.js", "general/mental/tricks.js"],
