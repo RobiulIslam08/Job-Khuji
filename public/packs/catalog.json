@@ -64,13 +64,10 @@
       ]
     },
     "ict": {
-      "files": ["general/ict/lessons.js", "general/ict/lessons2.js", "general/ict/qbank.js", "general/ict/tricks.js"],
-      "imp": { "ict-basic": 3, "ict-number": 3, "ict-office": 3, "ict-network": 2 },
-      "topicMap": { "সংক্ষিপ্ত রূপ": "ict-basic", "হার্ডওয়্যার": "ict-basic", "তথ্যপ্রযুক্তির পথিকৃৎ": "ict-basic", "মেমোরি ও একক": "ict-basic", "প্রোগ্রামিং ও প্রজন্ম": "ict-basic", "কিবোর্ড শর্টকাট": "ict-office", "ফাইল ও সফটওয়্যার": "ict-office", "MS Office": "ict-office", "সংখ্যা পদ্ধতি": "ict-number", "লজিক গেট": "ict-number", "ইন্টারনেট ও অফিস সফটওয়্যার": "ict-network" },
-      "planned": [
-        ["হার্ডওয়্যার ও মেমোরি", 3], ["অপারেটিং সিস্টেম", 2], ["MS Word", 3], ["MS Excel ও সূত্র", 3], ["PowerPoint ও Access", 2], ["লজিক গেট ও বুলিয়ান অ্যালজেব্রা", 2],
-        ["ডাটাবেজ", 2], ["প্রোগ্রামিং ভাষা", 2], ["ই-মেইল ও ইন্টারনেট সেবা", 2], ["সাইবার নিরাপত্তা", 2], ["AI ও উদীয়মান প্রযুক্তি", 2], ["সরকারি ই-সেবা", 2]
-      ]
+      "files": ["general/ict/lessons.js", "general/ict/lessons2.js", "general/ict/lessons3.js", "general/ict/lessons4.js", "general/ict/qbank.js", "general/ict/qbank2.js", "general/ict/qbank3.js", "general/ict/tricks.js"],
+      "imp": { "ict-basic": 3, "ict-number": 3, "ict-office": 3, "ict-network": 2, "ict-hardware": 3, "ict-os": 2, "ict-word": 3, "ict-excel": 3, "ict-ppt-access": 2, "ict-logic": 2, "ict-database": 2, "ict-programming": 3, "ict-email": 3, "ict-security": 3, "ict-ai": 2, "ict-egov": 3 },
+      "topicMap": { "সংক্ষিপ্ত রূপ": "ict-basic", "হার্ডওয়্যার": "ict-hardware", "তথ্যপ্রযুক্তির পথিকৃৎ": "ict-basic", "মেমোরি ও একক": "ict-hardware", "প্রোগ্রামিং ও প্রজন্ম": "ict-basic", "কিবোর্ড শর্টকাট": "ict-office", "ফাইল ও সফটওয়্যার": "ict-office", "MS Office": "ict-office", "সংখ্যা পদ্ধতি": "ict-number", "লজিক গেট": "ict-logic", "ইন্টারনেট ও অফিস সফটওয়্যার": "ict-network", "বিবিধ তথ্য": "ict-basic", "হার্ডওয়্যার ও মেমোরি": "ict-hardware", "মেমোরির হিসাব": "ict-hardware", "অপারেটিং সিস্টেম": "ict-os", "MS Word": "ict-word", "MS Excel ও সূত্র": "ict-excel", "Excel সূত্রের হিসাব": "ict-excel", "PowerPoint ও Access": "ict-ppt-access", "লজিক গেট ও বুলিয়ান অ্যালজেব্রা": "ict-logic", "বুলিয়ান রাশির মান": "ict-logic", "ডাটাবেজ ও SQL": "ict-database", "প্রোগ্রামিং ভাষা ও অনুবাদক": "ict-programming", "অ্যালগরিদম ও ফ্লোচার্ট": "ict-programming", "ই-মেইল ও প্রোটোকল": "ict-email", "ডোমেইন ও ওয়েব ঠিকানা": "ict-email", "সাইবার নিরাপত্তা": "ict-security", "AI ও উদীয়মান প্রযুক্তি": "ict-ai", "সরকারি ই-সেবা ও হেল্পলাইন": "ict-egov" },
+      "planned": []
     },
     "science": {
       "files": ["general/science/lessons.js", "general/science/lessons2.js", "general/science/qbank.js", "general/science/tricks.js"],
