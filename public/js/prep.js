@@ -15,7 +15,8 @@
     if (window.QB) return QB.all(sids || subjects().map(function (s) { return s.id; }));
     return lessonQuestions(sids);
   }
-  function bankSize(sid) { return window.QB ? QB.TARGET : lessonQuestions([sid]).length; }
+  // প্যাক না নামিয়েই manifest থেকে প্রশ্নসংখ্যা
+  function bankSize(sid) { var m = window.Packs && Packs.meta(sid); return m ? m.bank : (window.QB ? QB.TARGET : lessonQuestions([sid]).length); }
   function lessonQuestions(sids) {
     var qs = [];
     subjects().forEach(function (s) {
@@ -230,6 +231,10 @@
       (hist.length ? '<div class="card"><h3>পূর্ববর্তী ফলাফল</h3>' + H.tbl(['তারিখ', 'প্রশ্ন', 'সঠিক', 'ভুল', 'প্রাপ্ত নম্বর'], hist.slice(-10).reverse().map(function (h) { return [U.fmtDate(h.t), bn(h.n), bn(h.c), bn(h.w), '<b>' + bn(h.score) + '</b> (' + bn(h.pct) + '%)']; })) + '</div>' : '');
     function begin(sids, n, neg) {
       // আগে না-দেখা প্রশ্ন, তারপর আগে ভুল হওয়া, সবশেষে আয়ত্তে থাকা প্রশ্ন
+      app.innerHTML = '<div class="card center muted">প্রশ্ন সাজানো হচ্ছে…</div>';
+      Packs.ensure(sids).then(function () { begin2(sids, n, neg); }).catch(function () { U.toast('প্রশ্ন নামানো যায়নি; ইন্টারনেট সংযোগ দেখুন'); });
+    }
+    function begin2(sids, n, neg) {
       var seen = store.get('bank_seen', {});
       var pool = U.shuffle(allQuestions(sids)).map(function (q, i) { return { q: q, r: seen[q.id] === undefined ? 0 : seen[q.id] ? 2 : 1, i: i }; })
         .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.q; });
@@ -586,7 +591,7 @@
 
   window.Prep = {
     renderHome: renderHome, renderSubject: renderSubject, renderLesson: renderLesson, renderExam: renderExam, renderDaily: renderDaily,
-    renderRevise: renderRevise, renderTyping: renderTyping, subjects: subjects, subject: subject, SRS: SRS, streak: streak, done: done, allQuestions: allQuestions,
+    renderRevise: renderRevise, renderTyping: renderTyping, subjectOf: subjectOf, allCards: allCards, subjects: subjects, subject: subject, SRS: SRS, streak: streak, done: done, allQuestions: allQuestions,
     runExam: runExam, bankSize: bankSize, activity: activity, PRESETS: PRESETS,
     studyMethod: studyMethod, searchLessons: searchLessons, glyph: glyph, nextLesson: nextLesson, fontStep: fontStep, findLesson: findLesson
   };

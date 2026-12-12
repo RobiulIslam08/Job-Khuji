@@ -37,6 +37,8 @@
     });
     return { id: 'm-' + pid + '-' + k, model: true, title: p.name + ' — মডেল প্রশ্নপত্র, সেট ' + bn(k), post: p.name, grade: p.grade, time: p.time, dist: p.dist, items: qs, pid: pid, set: k };
   }
+  // মডেল প্রশ্নপত্রের id (m-<পদ>-<সেট>) থেকে যেসব বিষয়ের প্যাক লাগবে
+  function paperSubjects(id) { var m = /^m-(.+)-(\d+)$/.exec(id || ''), p = m && post(m[1]); return p ? Object.keys(p.dist) : []; }
   function distText(dist) {
     return Object.keys(dist).map(function (sid) { var s = Prep.subject(sid); return (s ? s.name : sid) + ' ' + bn(dist[sid]); }).join(' · ');
   }
@@ -269,5 +271,5 @@
     return esc(s.slice(0, i)) + '<a href="' + esc(m[0]) + '" target="_blank" rel="noopener nofollow">' + esc(m[0]) + '</a>' + esc(s.slice(i + m[0].length));
   }
 
-  window.Past = { render: render, POSTS: POSTS, modelPaper: modelPaper, loadIndex: loadIndex };
+  window.Past = { render: render, POSTS: POSTS, modelPaper: modelPaper, loadIndex: loadIndex, paperSubjects: paperSubjects };
 })();

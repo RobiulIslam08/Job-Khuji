@@ -6,7 +6,9 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "fetch": "node lib/fetcher.js"
+    "fetch": "node lib/fetcher.js",
+    "index": "node scripts/build-index.js",
+    "validate": "node scripts/validate-content.js"
   },
   "engines": {
     "node": ">=18"

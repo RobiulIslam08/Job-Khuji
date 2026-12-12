@@ -1,20 +1,20 @@
 /* সার্ভিস ওয়ার্কার: অফলাইনে পড়া ও দ্রুত লোড */
-var VERSION = 'ck-v4';
+var VERSION = 'ck-v5';
+// মূল ফাইল আগেই ক্যাশে; বিষয়ের প্যাক (packs/…) প্রথমবার খোলার সময় ক্যাশে জমে,
+// আর “অফলাইন প্যাক” পাতা থেকে নামালে একসঙ্গে জমা হয়।
 var CORE = [
-  './', 'index.html', 'css/app.css', 'js/grade.js', 'js/util.js', 'js/jobs.js', 'js/prep.js', 'js/tools.js', 'js/app.js', 'js/qbank.js', 'js/bank.js', 'js/past.js', 'js/pastparse.js',
-  'qbank/bangla.js', 'qbank/english.js', 'qbank/math.js', 'qbank/mental.js', 'qbank/bangladesh.js', 'qbank/international.js', 'qbank/ict.js', 'qbank/science.js', 'qbank/written.js', 'past/index.json',
-  'content/bangla.js', 'content/bangla2.js', 'content/english.js', 'content/english2.js', 'content/math.js', 'content/math2.js', 'content/mental.js',
-  'content/bangladesh.js', 'content/bangladesh2.js', 'content/international.js', 'content/international2.js', 'content/ict.js',
-  'content/science.js', 'content/science2.js', 'content/written.js', 'content/intros.js', 'content/tricks.js', 'content/tricks2.js', 'content/tricks3.js', 'js/tricks.js',
-  'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'
+  './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
+  'packs/manifest.js', 'past/index.json',
+  'js/grade.js', 'js/util.js', 'js/packs.js', 'js/qbank.js', 'js/pastparse.js', 'js/jobs.js', 'js/prep.js', 'js/tools.js',
+  'js/bank.js', 'js/past.js', 'js/tricks.js', 'js/app.js'
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSION).then(function (c) { return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== VERSION && k !== 'ck-packs' && k.indexOf(VERSION + '-') !== 0; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -36,8 +36,10 @@ self.addEventListener('fetch', function (e) {
   }
   // অ্যাপের নিজস্ব ফাইল: নেটওয়ার্ক আগে (সবসময় সর্বশেষ সংস্করণ), অফলাইনে ক্যাশ থেকে
   if (url.origin === location.origin) {
+    // বিষয়ের প্যাক আলাদা ক্যাশে (সংস্করণ বদলালেও মুছে যায় না); এক ফাইলের একটিই কপি
+    var isPack = url.pathname.indexOf('/packs/') !== -1;
     e.respondWith(fetch(req).then(function (res) {
-      if (res.ok) { var cp = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, cp); }); }
+      if (res.ok) { var cp = res.clone(); caches.open(isPack ? 'ck-packs' : VERSION).then(function (c) { c.put(isPack ? url.origin + url.pathname : req, cp); }); }
       return res;
     }).catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match('index.html'); });

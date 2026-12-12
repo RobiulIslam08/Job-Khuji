@@ -3,8 +3,23 @@
   var app = document.getElementById('app');
   var esc = U.esc, bn = U.bn, icon = U.icon;
 
-  // পাঠের ভূমিকা যুক্ত করা (content/intros.js থেকে)
-  if (window.PREP_INTRO) Prep.subjects().forEach(function (s) { s.lessons.forEach(function (l) { if (!l.intro && PREP_INTRO[l.id]) l.intro = PREP_INTRO[l.id]; }); if (PREP_INTRO['subject:' + s.id]) s.about = PREP_INTRO['subject:' + s.id]; });
+  // যে পাতায় কনটেন্ট লাগে, আগে সেই বিষয়ের প্যাক নামানো হয় (packs.js)
+  var routeSeq = 0;
+  function need(sids, fn, core) {
+    var my = ++routeSeq;
+    var ready = sids.every(Packs.isLoaded) && (!core || (core === 'tricks' ? TRICKS.general.length : true));
+    if (ready) return fn();
+    app.innerHTML = '<div class="card center muted" style="padding:40px 16px"><div class="spinner"></div>পাঠ নামানো হচ্ছে…</div>';
+    Promise.all([Packs.ensure(sids), core ? Packs.ensureCore(core) : null]).then(function () { if (my === routeSeq) { fn(); fixTitle(); } }).catch(function () {
+      if (my === routeSeq) app.innerHTML = '<div class="empty card">' + icon('info') + '<p>পাঠ নামানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p><button class="btn" onclick="location.reload()">আবার চেষ্টা</button></div>';
+    });
+  }
+  function allIds() { return Prep.subjects().map(function (s) { return s.id; }); }
+  function dueSubjects() {
+    var out = {};
+    Prep.SRS.due().forEach(function (id) { var s = Prep.subjectOf(id); if (s) out[s] = 1; });
+    return Object.keys(out);
+  }
 
   function parse() {
     var h = location.hash.replace(/^#/, '') || '/';
@@ -21,6 +36,7 @@
 
   function route() {
     var r = parse(), p = r.path, nav = p[0] || 'home';
+    routeSeq++;
     setActive(NAV[nav] || nav);
     window.scrollTo(0, 0);
     switch (nav) {
@@ -30,14 +46,14 @@
       case 'saved': Jobs.renderSaved(app); break;
       case 'updates': Tools.renderUpdates(app, r.q); break;
       case 'prep': p[1] ? Prep.renderSubject(app, p[1]) : Prep.renderHome(app); break;
-      case 'learn': Prep.renderLesson(app, p[1]); break;
+      case 'learn': need([Packs.lessonSubject(p[1])].filter(Boolean), function () { Prep.renderLesson(app, p[1]); }); break;
       case 'exam': Prep.renderExam(app, r.q); break;
-      case 'daily': Prep.renderDaily(app); break;
-      case 'revise': Prep.renderRevise(app, r.q); break;
+      case 'daily': need(allIds(), function () { Prep.renderDaily(app); }); break;
+      case 'revise': need(r.q.s ? [r.q.s] : dueSubjects(), function () { Prep.renderRevise(app, r.q); }, 'tricks'); break;
       case 'typing': Prep.renderTyping(app); break;
-      case 'bank': p[1] ? Bank.renderSubject(app, p[1], r.q) : Bank.renderHome(app, r.q); break;
-      case 'past': Past.render(app, p, r.q); break;
-      case 'tricks': p[1] ? Tricks.renderSubject(app, p[1]) : Tricks.renderHome(app); break;
+      case 'bank': p[1] ? need([p[1]], function () { Bank.renderSubject(app, p[1], r.q); }) : r.q.q ? need(allIds(), function () { Bank.renderHome(app, r.q); }) : Bank.renderHome(app, r.q); break;
+      case 'past': p[1] === 'view' && /^m-/.test(p[2] || '') ? need(Past.paperSubjects(p[2]), function () { Past.render(app, p, r.q); }) : Past.render(app, p, r.q); break;
+      case 'tricks': p[1] ? need([p[1]], function () { Tricks.renderSubject(app, p[1]); }) : need([], function () { Tricks.renderHome(app); }, 'tricks'); break;
       case 'services': Tools.renderServices(app); break;
       case 'guide': Tools.renderGuide(app); break;
       case 'photo': Tools.renderPhoto(app); break;
@@ -45,10 +61,14 @@
       case 'portals': Tools.renderPortals(app); break;
       case 'plan': Tools.renderPlan(app); break;
       case 'settings': Tools.renderSettings(app); break;
-      case 'search': Tools.renderSearch(app, r.q); break;
+      case 'search': need(allIds(), function () { Tools.renderSearch(app, r.q); }, 'tricks'); break;
       case 'about': about(); break;
       default: home();
     }
+    fixTitle();
+  }
+  function fixTitle() {
+    var r = parse(), p = r.path, nav = p[0] || 'home';
     var t = TITLES[nav];
     if (nav === 'learn') { var f = Prep.findLesson(p[1]); if (f) t = f.l.title; }
     if ((nav === 'prep' || nav === 'bank' || nav === 'tricks') && p[1]) { var s = Prep.subjects().find(function (x) { return x.id === p[1]; }); if (s) t = s.name; }

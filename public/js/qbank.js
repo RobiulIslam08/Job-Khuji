@@ -92,6 +92,8 @@
   function build(sid) {
     if (cache[sid]) return cache[sid];
     var subject = (root.PREP || []).find(function (s) { return s.id === sid; });
+    // প্যাক এখনো নামেনি (packs.js-এর খসড়া বিষয়): খালি ফল, ক্যাশে রাখা হয় না
+    if (subject && subject.loaded === false) return [];
     var seen = {}, lessonQs = [], groups = {}, order = [];
     function key(q, a) { return (q + '§' + a).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
     if (subject) subject.lessons.forEach(function (l) {

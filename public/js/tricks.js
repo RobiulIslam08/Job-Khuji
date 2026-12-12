@@ -4,8 +4,9 @@
   var T = window.TRICKS || { general: [], subjects: {} };
 
   function list(sid) { return sid ? (T.subjects[sid] || []) : T.general; }
-  function count(sid) { return list(sid).length; }
-  function total() { var n = T.general.length; Object.keys(T.subjects).forEach(function (k) { n += T.subjects[k].length; }); return n; }
+  // প্যাক না নামিয়েই manifest থেকে গণনা
+  function count(sid) { var m = window.Packs && Packs.meta(sid); return m ? m.tricks : list(sid).length; }
+  function total() { return window.Packs ? Packs.M.tricks.length : T.general.length; }
   // ফ্ল্যাশকার্ডের আইডি: t:<বিষয় বা general>:<কৌশলের id>
   function cardId(sid, it) { return 't:' + (sid || 'general') + ':' + it.id; }
   function find(id) {
@@ -47,7 +48,7 @@
     app.innerHTML = '<h1>মনে রাখার কৌশল</h1>' +
       '<p class="lead">ভালো শিক্ষক কেবল পড়ান না, কীভাবে পড়লে মনে থাকে সেটিও শেখান। এখানে দুই ধরনের কৌশল সাজানো: প্রথমে সব বিষয়ে প্রযোজ্য পদ্ধতি — যেগুলো শিক্ষা-মনোবিজ্ঞানের গবেষণায় বারবার যাচাই হয়েছে এবং বিশ্বখ্যাত শিক্ষকেরা ব্যবহার করে এসেছেন — তারপর প্রতিটি বিষয়ের নিজস্ব স্মরণসূত্র, ছক ও ছোট ছোট কৌশল।</p>' +
       '<div class="stats"><div class="stat g"><b>' + bn(total()) + '</b><span>মোট কৌশল</span></div><div class="stat b"><b>' + bn(T.general.length) + '</b><span>সব বিষয়ের পদ্ধতি</span></div>' +
-      '<div class="stat y"><b>' + bn(Object.keys(T.subjects).length) + '</b><span>বিষয়ভিত্তিক সংকলন</span></div><a class="stat r" href="#/revise"><b>' + bn(Prep.SRS.dueCount()) + '</b><span>আজ পুনরাবৃত্তির কার্ড</span></a></div>' +
+      '<div class="stat y"><b>' + bn(ss.filter(function (s) { return count(s.id); }).length) + '</b><span>বিষয়ভিত্তিক সংকলন</span></div><a class="stat r" href="#/revise"><b>' + bn(Prep.SRS.dueCount()) + '</b><span>আজ পুনরাবৃত্তির কার্ড</span></a></div>' +
       '<div class="section-title"><h2>বিষয় অনুযায়ী কৌশল</h2></div>' +
       '<div class="grid cols-3">' + ss.filter(function (s) { return count(s.id); }).map(function (s) {
         return '<a class="card subject-card" href="#/tricks/' + s.id + '"><div class="row">' + Prep.glyph(s) + '<div style="flex:1;min-width:0"><h3>' + esc(s.name) + '</h3><div class="muted small">' + bn(count(s.id)) + 'টি কৌশল ও স্মরণসূত্র</div></div>' + icon('right') + '</div></a>';
@@ -90,11 +91,10 @@
 
   // প্রথম পাতার জন্য প্রতিদিন একটি কৌশল (দিন অনুযায়ী পালাক্রমে)
   function ofTheDay() {
-    var all = T.general.map(function (it) { return { sid: null, it: it }; });
-    Object.keys(T.subjects).forEach(function (k) { T.subjects[k].forEach(function (it) { all.push({ sid: k, it: it }); }); });
+    var all = window.Packs ? Packs.M.tricks : [];
     if (!all.length) return null;
     var x = all[(U.dayNumber(Date.now()) * 7) % all.length];
-    return { t: x.it.t, sid: x.sid, href: x.sid ? '#/tricks/' + x.sid : '#/tricks', q: x.it.q };
+    return { t: x.t, sid: x.s, id: x.id, href: x.s ? '#/tricks/' + x.s : '#/tricks', q: x.q };
   }
 
   // খোঁজার জন্য সরল লেখা
