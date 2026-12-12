@@ -162,6 +162,16 @@
     if (l.traps && l.traps.length) ex += '<div class="card rsec"><h2>' + icon('info') + 'যে ভুলগুলো সবাই করে</h2>' + l.traps.map(function (t) { return H.warn(t.b, t.t); }).join('') + '</div>';
     if (l.asked && l.asked.length) ex += '<div class="card rsec"><h2>' + icon('test') + 'পরীক্ষায় যেভাবে আসে</h2><ul>' + l.asked.map(function (a) { return '<li><b>' + a.q + '</b>' + (a.note ? '<div class="small muted">' + a.note + '</div>' : '') + '</li>'; }).join('') + '</ul></div>';
     if (l.sheet) ex += '<div class="card rsec">' + H.key(l.sheet, 'এক পাতার সারসংক্ষেপ') + '</div>';
+    // পরিবর্তনশীল তথ্য: কবে যাচাই হয়েছে ও কোন উৎস থেকে
+    if (l.asOf) {
+      var srcs = (l.src || []).map(function (x) {
+        var m = String(x).match(/https?:\/\/[^\s]+/);
+        if (!m) return '<li>' + esc(x) + '</li>';
+        var label = String(x).replace(m[0], '').replace(/[\s—:-]+$/, '').trim();
+        return '<li>' + (label ? esc(label) + ' — ' : '') + '<a href="' + esc(m[0]) + '" target="_blank" rel="noopener noreferrer">' + esc(m[0].replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a></li>';
+      }).join('');
+      ex += '<div class="card rsec">' + H.warn('<p>এই পাঠের পরিবর্তনশীল তথ্য (পদাধিকারী, পরিসংখ্যান, সাম্প্রতিক ঘটনা) সর্বশেষ যাচাই করা হয়েছে: <b>' + bn(String(l.asOf)) + '</b>। এরপর কিছু বদলে থাকতে পারে — পরীক্ষার আগে সংবাদপত্র বা সরকারি ওয়েবসাইটে মিলিয়ে নিন।</p>' + (srcs ? '<ul class="small">' + srcs + '</ul>' : ''), 'তথ্য যাচাইয়ের তারিখ ও উৎস') + '</div>';
+    }
     after.innerHTML = ex +
       ((l.flash || []).length ? '<div class="card rsec"><h2 style="margin-bottom:6px">' + icon('cards') + 'এই পাঠের মূল তথ্য</h2><p class="muted small" style="margin-top:0">প্রশ্নটি পড়ে আগে নিজে উত্তর ভাবুন, তারপর চাপ দিয়ে মিলিয়ে নিন।</p><div class="grid cols-2" id="mini"></div></div>' : '') +
       ((l.quiz || []).length ? '<div class="card rsec"><h2>' + icon('test') + 'অনুশীলনী</h2><p class="muted small" style="margin-top:0">প্রতিটি উত্তরের পর ব্যাখ্যা। ৬০% বা বেশি পেলে পাঠ সম্পন্ন — সঙ্গে XP!</p><div id="quiz"></div><div id="cele"></div></div>' : '') +
