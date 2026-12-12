@@ -27,6 +27,7 @@
       '</article>';
   }
   function bind(root, arr, sid) {
+    UI.fitFigs(root);
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-chk]');
       if (c) { var box = root.querySelector('[data-q="' + c.getAttribute('data-chk') + '"]'); box.classList.toggle('hide'); return; }

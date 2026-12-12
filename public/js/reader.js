@@ -136,6 +136,7 @@
       });
     }
     function hydrate() {
+      UI.fitFigs(lb);
       if (!lb.querySelector('[data-widget]')) return;
       (window.Widgets ? Promise.resolve() : UI.loadScript('js/widgets.js?v=11')).then(function () { if (lb.isConnected) Widgets.mount(lb); }).catch(function () { });
     }
@@ -155,6 +156,13 @@
       if (cur !== k) { k = cur; var L = store.get('last_lesson', {}); L.k = k; store.set('last_lesson', L); }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    // ফোন ঘোরালে বা জানালার মাপ বদলালে চিত্রের প্রস্থ আবার হিসাব
+    var rsz = 0;
+    function onResize() {
+      if (!lb.isConnected) return window.removeEventListener('resize', onResize);
+      clearTimeout(rsz); rsz = setTimeout(function () { UI.fitFigs(lb); }, 150);
+    }
+    window.addEventListener('resize', onResize);
 
     // পাঠের পরের অংশ: কৌশল, সাধারণ ভুল, পরীক্ষায় যেভাবে আসে, সারসংক্ষেপ, মূল তথ্য, অনুশীলনী
     var ex = '';

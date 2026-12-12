@@ -93,6 +93,23 @@
   function greet() { var h = new Date().getHours(); return h < 5 ? 'শুভ রাত্রি' : h < 12 ? 'শুভ সকাল' : h < 16 ? 'শুভ দুপুর' : h < 19 ? 'শুভ বিকাল' : 'শুভ সন্ধ্যা'; }
   function daysTo(iso) { if (!iso) return null; var d = new Date(iso + 'T00:00:00+06:00'); return Math.ceil((d - Date.now()) / 86400000); }
 
+  // ছোট পর্দায় data-fit চিত্র পর্দার মাপে ছোট হয়। তাতে চিত্রের সবচেয়ে ছোট লেখা ১০px-এর নিচে নামলে
+  // চিত্রটিকে ততটুকু চওড়া রাখা হয় এবং পাশে সরিয়ে দেখা যায় (figure-এ overflow-x: auto)।
+  var FIG_MIN_PX = 10;
+  function fitFigs(root) {
+    if (!root) return;
+    root.querySelectorAll('figure svg[data-fit]').forEach(function (s) {
+      var fig = s.closest('figure'), vb = (s.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+      s.style.minWidth = ''; if (fig) fig.classList.remove('fig-scroll');
+      if (!fig || !vb[2] || !s.getClientRects().length) return;
+      var minF = Infinity;
+      s.querySelectorAll('text').forEach(function (t) { var f = parseFloat(getComputedStyle(t).fontSize); if (f > 0 && f < minF) minF = f; });
+      if (!isFinite(minF)) return;
+      var need = Math.ceil(vb[2] * FIG_MIN_PX / minF);
+      if (need > s.getBoundingClientRect().width + 1) { s.style.minWidth = need + 'px'; fig.classList.add('fig-scroll'); }
+    });
+  }
+
   var loaded = {};
   function loadScript(src) {
     return loaded[src] = loaded[src] || new Promise(function (res, rej) {
@@ -101,5 +118,5 @@
       document.body.appendChild(s);
     });
   }
-  window.UI = { loadScript: loadScript, ring: ring, stars: stars, IMP: IMP, mlv: mlv, lvbar: lvbar, legend: legend, doyel: doyel, say: say, tile: tile, sheet: sheet, confetti: confetti, bars: bars, heat: heat, greet: greet, daysTo: daysTo };
+  window.UI = { loadScript: loadScript, fitFigs: fitFigs, ring: ring, stars: stars, IMP: IMP, mlv: mlv, lvbar: lvbar, legend: legend, doyel: doyel, say: say, tile: tile, sheet: sheet, confetti: confetti, bars: bars, heat: heat, greet: greet, daysTo: daysTo };
 })();

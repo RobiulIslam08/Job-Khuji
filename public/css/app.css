@@ -556,6 +556,8 @@ textarea.type-input { width: 100%; min-height: 120px; padding: 14px; border: 1px
   .lesson-body figure svg[data-fit] { min-width: 0; }
   .lesson-body figure:has(svg[data-fit])::after { content: none; }
 }
+/* data-fit চিত্রের লেখা খুব ছোট হয়ে গেলে (UI.fitFigs) চিত্রটি পাশে সরিয়ে দেখার নির্দেশ */
+.lesson-body figure.fig-scroll:has(svg[data-fit])::after { content: '← পাশে সরিয়ে পুরো ছবি দেখুন →'; display: block; font-size: .75rem; color: var(--muted); margin-top: 4px; }
 
 /* =====================================================================
    সংস্করণ ৩: শেখার প্ল্যাটফর্ম — হাব, পথ, দক্ষতা, পাঠ-পাঠক, মাসকট
