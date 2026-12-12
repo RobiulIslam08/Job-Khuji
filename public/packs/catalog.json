@@ -83,12 +83,10 @@
       ]
     },
     "written": {
-      "files": ["general/written/lessons.js", "general/written/qbank.js", "general/written/tricks.js"],
-      "imp": { "wr-strategy": 2, "wr-letter-bn": 3, "wr-letter-en": 3, "wr-translation": 3, "wr-viva": 2, "wr-service": 2 },
-      "topicMap": { "প্রশাসনিক পরিভাষা": "wr-service", "পদবি ও পদসোপান": "wr-service", "দাপ্তরিক সংক্ষিপ্ত রূপ": "wr-service", "চাকরির বিধি, পত্র ও মৌখিক": "wr-service", "দাপ্তরিক বাক্যাংশ": "wr-letter-bn", "প্রবাদ-প্রবচনের অনুবাদ": "wr-translation", "বাংলা থেকে ইংরেজি অনুবাদ": "wr-translation", "ইংরেজি থেকে বাংলা অনুবাদ": "wr-translation" },
-      "planned": [
-        ["রচনা ও অনুচ্ছেদ (বাংলা)", 3], ["Paragraph ও Composition", 3], ["সারাংশ ও ভাবসম্প্রসারণ", 2], ["নোটিশ, বিজ্ঞপ্তি ও ই-মেইল লেখা", 2], ["পদভিত্তিক ভাইভা-ব্যাংক", 2]
-      ]
+      "files": ["general/written/lessons.js", "general/written/lessons2.js", "general/written/qbank.js", "general/written/qbank2.js", "general/written/tricks.js"],
+      "imp": { "wr-strategy": 2, "wr-letter-bn": 3, "wr-letter-en": 3, "wr-translation": 3, "wr-viva": 2, "wr-service": 2, "wr-essay-bn": 3, "wr-paragraph-en": 3, "wr-summary": 2, "wr-notice-email": 2, "wr-viva-bank": 2 },
+      "topicMap": { "প্রশাসনিক পরিভাষা": "wr-service", "পদবি ও পদসোপান": "wr-service", "দাপ্তরিক সংক্ষিপ্ত রূপ": "wr-service", "চাকরির বিধি, পত্র ও মৌখিক": "wr-service", "দাপ্তরিক বাক্যাংশ": "wr-letter-bn", "প্রবাদ-প্রবচনের অনুবাদ": "wr-translation", "বাংলা থেকে ইংরেজি অনুবাদ": "wr-translation", "ইংরেজি থেকে বাংলা অনুবাদ": "wr-translation", "রচনা ও অনুচ্ছেদের কাঠামো": "wr-essay-bn", "Paragraph ও Linking Words": "wr-paragraph-en", "সারাংশ ও ভাবসম্প্রসারণের নিয়ম": "wr-summary", "নোটিশ, মেমো ও ই-মেইলের নিয়ম": "wr-notice-email", "পত্র ও ই-মেইলের ইংরেজি বাক্যাংশ": "wr-notice-email", "ভাইভার আচরণ ও পরিস্থিতি": "wr-viva-bank", "পদভিত্তিক ভাইভা জ্ঞান": "wr-viva-bank" },
+      "planned": []
     },
     "dip-common": {
       "name": "ডিপ্লোমা কমন", "emoji": "⚙", "color": "#475569", "desc": "সব টেকনোলজির জন্য: একক, প্রকৌশল পদার্থ ও রসায়ন, ড্রয়িং ও নিরাপত্তা",
