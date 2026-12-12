@@ -47,13 +47,10 @@
       "planned": []
     },
     "bangladesh": {
-      "files": ["general/bangladesh/lessons.js", "general/bangladesh/lessons2.js", "general/bangladesh/lessons4.js", "general/bangladesh/qbank.js", "general/bangladesh/qbank3.js", "general/bangladesh/tricks.js"],
-      "imp": { "bd-history": 3, "bd-constitution": 3, "bd-geo": 3, "bd-symbols": 2, "bd-ancient": 2, "bd-british": 2, "bd-economy": 2, "bd-admin": 2, "bd-culture": 2, "bd-recent": 3, "bd-budget": 2 },
-      "topicMap": { "জেলা ও বিভাগ": "bd-geo", "নদ-নদী": "bd-geo", "ভূগোল": "bd-geo", "দর্শনীয় ও ঐতিহাসিক স্থান": "bd-symbols", "স্থাপনা ও স্থপতি": "bd-symbols", "ঘটনা ও সাল": "bd-history", "ব্যক্তিত্ব": "bd-history", "মুক্তিযুদ্ধ": "bd-history", "প্রতিষ্ঠান ও অবস্থান": "bd-admin", "সংবিধান": "bd-constitution", "বাংলা মাস ও ঋতু": "bd-culture", "জাতীয় দিবস": "bd-culture", "জাতিসত্তা ও খনিজ": "bd-culture", "জেলার বিখ্যাত পণ্য": "bd-economy", "সাম্প্রতিক বাংলাদেশ": "bd-recent", "বাজেট ও অর্থনীতি": "bd-budget" },
-      "planned": [
-        ["মুক্তিযুদ্ধ বিস্তারিত: সেক্টর, বাহিনী ও খেতাব", 3], ["জেলা ও বিভাগ পরিচিতি", 3], ["নদী, পাহাড়, দ্বীপ ও বন", 3], ["জনশুমারি ও গৃহগণনা ২০২২", 2],
-        ["অবকাঠামো ও বড় প্রকল্প", 2], ["শিক্ষা, স্বাস্থ্য ও সামাজিক সুরক্ষা", 2], ["বৈদেশিক সম্পর্ক ও চুক্তি", 2]
-      ]
+      "files": ["general/bangladesh/lessons.js", "general/bangladesh/lessons2.js", "general/bangladesh/lessons3.js", "general/bangladesh/lessons4.js", "general/bangladesh/qbank.js", "general/bangladesh/qbank2.js", "general/bangladesh/qbank3.js", "general/bangladesh/tricks.js"],
+      "imp": { "bd-history": 3, "bd-constitution": 3, "bd-geo": 3, "bd-symbols": 2, "bd-ancient": 2, "bd-british": 2, "bd-economy": 2, "bd-admin": 2, "bd-culture": 2, "bd-liberation": 3, "bd-districts": 3, "bd-nature": 3, "bd-census": 2, "bd-infra": 2, "bd-social": 2, "bd-foreign": 2, "bd-recent": 3, "bd-budget": 2 },
+      "topicMap": { "জেলা ও বিভাগ": "bd-districts", "নদ-নদী": "bd-nature", "ভূগোল": "bd-geo", "দর্শনীয় ও ঐতিহাসিক স্থান": "bd-symbols", "স্থাপনা ও স্থপতি": "bd-symbols", "ঘটনা ও সাল": "bd-history", "ব্যক্তিত্ব": "bd-history", "মুক্তিযুদ্ধ": "bd-liberation", "প্রতিষ্ঠান ও অবস্থান": "bd-admin", "সংবিধান": "bd-constitution", "বাংলা মাস ও ঋতু": "bd-culture", "জাতীয় দিবস": "bd-culture", "জাতিসত্তা ও খনিজ": "bd-culture", "জেলার বিখ্যাত পণ্য": "bd-economy", "বিবিধ তথ্য": "bd-history", "সেক্টর ও বাহিনী": "bd-liberation", "খেতাব ও মুজিবনগর সরকার": "bd-liberation", "বিভাগ ও জেলা পরিচিতি": "bd-districts", "নদী-পাহাড়-দ্বীপ": "bd-nature", "বন ও জলাভূমি": "bd-nature", "জনশুমারি ২০২২": "bd-census", "বড় প্রকল্প": "bd-infra", "শিক্ষা ও স্বাস্থ্য": "bd-social", "চুক্তি ও সম্পর্ক": "bd-foreign", "সাম্প্রতিক বাংলাদেশ": "bd-recent", "বাজেট ও অর্থনীতি": "bd-budget" },
+      "planned": []
     },
     "international": {
       "files": ["general/international/lessons.js", "general/international/lessons2.js", "general/international/lessons4.js", "general/international/qbank.js", "general/international/qbank3.js", "general/international/tricks.js"],
