@@ -40,13 +40,11 @@
       "planned": []
     },
     "mental": {
-      "files": ["general/mental/lessons.js", "general/mental/qbank.js", "general/mental/tricks.js"],
-      "imp": { "mt-series": 3, "mt-coding": 3, "mt-direction": 2, "mt-clock": 2, "mt-logic": 2 },
-      "topicMap": { "সংখ্যার ধারা": "mt-series", "বর্ণের অবস্থান": "mt-series", "বর্ণের ধারা": "mt-series", "সংকেত": "mt-coding", "সাদৃশ্য ও বেমানান": "mt-coding", "দিক নির্ণয়": "mt-direction", "রক্তের সম্পর্ক": "mt-direction", "ক্রম ও ভেনচিত্র": "mt-logic" },
-      "planned": [
-        ["ভাষাগত যুক্তি", 2], ["সংখ্যাগত ক্ষমতা", 2], ["যান্ত্রিক দক্ষতা: গিয়ার, পুলি ও লিভার", 2],
-        ["চিত্রভিত্তিক: আয়না ও পানির প্রতিবিম্ব", 2], ["চিত্রভিত্তিক: কাগজ ভাঁজ, ঘনক ও ছক্কা", 2], ["চিত্র গণনা", 1], ["সমস্যা সমাধান ও সিদ্ধান্ত", 2]
-      ]
+      "files": ["general/mental/lessons.js", "general/mental/lessons2.js", "general/mental/qbank.js", "general/mental/qbank2.js", "general/mental/tricks.js"],
+      "imp": { "mt-series": 3, "mt-coding": 3, "mt-direction": 2, "mt-clock": 2, "mt-logic": 2, "mt-verbal": 2, "mt-numerical": 2, "mt-mechanical": 2, "mt-mirror": 2, "mt-cube-fold": 2, "mt-figure-count": 1, "mt-decision": 2 },
+      "topicMap": { "সংখ্যার ধারা": "mt-series", "বর্ণের অবস্থান": "mt-series", "বর্ণের ধারা": "mt-series", "সংকেত": "mt-coding", "সাদৃশ্য ও বেমানান": "mt-coding", "দিক নির্ণয়": "mt-direction", "রক্তের সম্পর্ক": "mt-direction", "ক্রম ও ভেনচিত্র": "mt-logic",
+        "ভাষাগত যুক্তি": "mt-verbal", "সংখ্যাগত ক্ষমতা": "mt-numerical", "যান্ত্রিক দক্ষতা": "mt-mechanical", "আয়না ও পানির প্রতিবিম্ব": "mt-mirror", "ঘনক, ছক্কা ও কাগজ ভাঁজ": "mt-cube-fold", "চিত্র গণনা": "mt-figure-count", "সমস্যা সমাধান": "mt-decision" },
+      "planned": []
     },
     "bangladesh": {
       "files": ["general/bangladesh/lessons.js", "general/bangladesh/lessons2.js", "general/bangladesh/qbank.js", "general/bangladesh/tricks.js"],
